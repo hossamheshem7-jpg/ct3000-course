@@ -848,85 +848,34 @@
         </label>
       </header>
 
-      <h3>6.1 أدلة الأعطال</h3>
-      <div class="accordion">
-        <details open>
-          <summary>Load Cell — قراءة غير منطقية</summary>
-          <div>
-            <ol class="numbered">
-              <li>الكابل الصحيح؟ Compression أم Tension.</li>
-              <li>تحقق من Sensitivity في البرنامج.</li>
-              <li>كابل تالف/زيت/ماء → Contact Cleaner أو استبدال.</li>
-              <li>افحص وصلة Flange في الـ Remote.</li>
-              <li>المصادر الأخرى: Remote، صندوق التغذية، كابل CT.</li>
-            </ol>
-          </div>
-        </details>
-        <details>
-          <summary>Encoder — لا عدّادات</summary>
-          <div>
-            <ol class="numbered">
-              <li>تأكد أنك لست في وضع Torque Time.</li>
-              <li>افحص الكابل (تلف/ماء).</li>
-              <li>اختبر المشفّر يدويًا من البرنامج.</li>
-              <li>تحقق من ارتخاء الجلبة المسننة.</li>
-              <li>ثم: Remote، صندوق التغذية، كابل CT.</li>
-            </ol>
-          </div>
-        </details>
-        <details>
-          <summary>Proximity Switch — لا عدّادات</summary>
-          <div>
-            <p>نفس خطوات المشفّر + افحص نهاية المغناطيس ألا تكون مكسورة.</p>
-          </div>
-        </details>
-        <details>
-          <summary>Dump Valve — لا يفتح</summary>
-          <div>
-            <ol class="numbered">
-              <li>أدخل دبوسًا في الثقب الصغير بساق VVO1 لتحريكه يدويًا.</li>
-              <li>إذا لم يفتح → صمام احتياطي.</li>
-              <li>افحص الكابل (قطع/تلف) واستبدله ثم اختبر.</li>
-              <li>اضبط الأحمر: إن لم يضئ مع الصمام → استبدل صندوق التغذية.</li>
-              <li>إن استمر → استبدل الـ Remote بوحدة احتياطية.</li>
-            </ol>
-          </div>
-        </details>
-        <details>
-          <summary>Com Port Error</summary>
-          <div>
-            <ol class="numbered">
-              <li>افصل كابل CT وأعد توصيله.</li>
-              <li>افحص كابل CT وتأكد من إحكام الطرفين.</li>
-              <li>افحص كابل Serial وأطرافه في الحاسوب.</li>
-              <li>استبدل Netcom ← Remote ← صندوق التغذية ← الحاسوب.</li>
-            </ol>
-          </div>
-        </details>
-        <details>
-          <summary>تجمّد البرنامج بسبب شريط المهام</summary>
-          <div>
-            <ol class="numbered">
-              <li>انظر للشريط العلوي: رمادي = البرنامج مجمّد.</li>
-              <li>انقر الشريط العلوي حتى يصبح أزرق.</li>
-              <li>انقر مزدوجًا أيقونة CT3000 في شريط المهام.</li>
-              <li>أبعد الفأرة عن شريطي المهام دائمًا.</li>
-            </ol>
-          </div>
-        </details>
+      <h3 id="errors">6.1 فهرس الأخطاء — الرقم والسبب والإصلاح</h3>
+      <div class="callout callout-info">
+        <strong>عن الترقيم</strong>
+        <p>الدليل الأصلي يسمّي الأعطال ويتابعها خطوة بخطوة، لكنه لا يمنحها أرقامًا رسمية. لذلك اعتمدنا ترقيمًا تعليميًا ثابتًا للرجوع السريع: <b>E</b> لأعطال العتاد والبرمجيات، و<b>G</b> لعيوب الرسوم. رقم صفحة الدليل مذكور بجانب كل بند، وهو المرجع الأصلي.</p>
       </div>
+      <div class="errors-tools">
+        <input type="search" id="errorSearch" placeholder="ابحث بالرقم أو العَرَض: COM، ومع، تسريب، Delta…" aria-label="بحث في الأخطاء">
+        <div class="error-filters" role="group" aria-label="تصفية الأخطاء">
+          <button type="button" class="is-active" data-filter="all">الكل</button>
+          <button type="button" data-filter="hw">عتاد وبرمجيات</button>
+          <button type="button" data-filter="graph">عيوب الرسوم</button>
+        </div>
+        <span id="errorCount" class="muted"></span>
+      </div>
+      <div id="errorList" class="error-list"></div>
+      <p class="muted">اضغط على أي بطاقة لعرض الأسباب وخطوات الإصلاح كاملة. البطاقات مرتّبة من أخطر الأعطال وأكثرها شيوعًا.</p>
 
       <h3 class="block-title">6.2 جدول تشخيص سريع</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>العَرَض</th><th>أول سبب تفحصه</th></tr></thead>
+          <thead><tr><th>الرمز</th><th>العَرَض</th><th>أول سبب تفحصه</th></tr></thead>
           <tbody>
-            <tr><td>لا عزم إطلاقًا</td><td>نوع الخلية/الكابل + Sensitivity</td></tr>
-            <tr><td>عزم يطفو قبل البدء</td><td>كابل مضغوط/رطوبة → تصفير</td></tr>
-            <tr><td>لا لفات</td><td>وضع Torque Time + الكابل + الجلبة</td></tr>
-            <tr><td>الصمام لا يفتح</td><td>الثقب اليدوي → الكابل → الأحمر → التغذية → Remote</td></tr>
-            <tr><td>Com Port Error</td><td>أعد توصيل CT → الكابلات → Remote</td></tr>
-            <tr><td>البرنامج متجمد</td><td>الشريط العلوي الرمادي → انقر ثم الأيقونة</td></tr>
+            <tr><td><span class="err-code hw">E-01</span></td><td>لا عزم إطلاقًا</td><td>نوع الخلية/الكابل + Sensitivity</td></tr>
+            <tr><td><span class="err-code hw">E-07</span></td><td>عزم يطفو قبل البدء</td><td>كابل مضغوط/رطوبة → تصفير</td></tr>
+            <tr><td><span class="err-code hw">E-02</span></td><td>لا لفات</td><td>وضع Torque Time + الكابل + الجلبة</td></tr>
+            <tr><td><span class="err-code hw">E-04</span></td><td>الصمام لا يفتح</td><td>الثقب اليدوي → الكابل → الأحمر → التغذية → Remote</td></tr>
+            <tr><td><span class="err-code hw">E-05</span></td><td>Com Port Error</td><td>أعد توصيل CT → الكابلات → Remote</td></tr>
+            <tr><td><span class="err-code hw">E-06</span></td><td>البرنامج متجمد</td><td>الشريط العلوي الرمادي → انقر ثم الأيقونة</td></tr>
           </tbody>
         </table>
       </div>

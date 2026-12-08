@@ -397,6 +397,412 @@
   search && search.addEventListener("input", () => renderGlossary(search.value));
 
   /* =========================================================
+     ERROR CATALOG
+     ========================================================= */
+  const errors = [
+    {
+      code: "E-01", cat: "hw", title: "Load Cell — قراءة عزم خاطئة أو صفر", page: "ص 123",
+      symptom: "لا يظهر عزم إطلاقًا، أو قراءة غير منطقية/ثابتة، أو إنذار عزم قبل بدء الربط.",
+      causes: [
+        "كابل خلية غير مناسب: Compression مقابل Tension.",
+        "قيمة Sensitivity في البرنامج لا تطابق ورقة المعايرة.",
+        "كابل الخلية تالف أو دخل فيه الزيت/الماء (تسريب).",
+        "وصلة Flange في الـ Remote تالفة.",
+        "مصادر أخرى: الـ Remote، صندوق التغذية، كابل CT."
+      ],
+      fix: [
+        "تحقق من استخدام الكابل الصحيح للضغط أو الشد.",
+        "طابق Cell Sensitivity مع Cal Sheet.",
+        "نظّف الكابل بـ Contact Cleaner أو استبدله إن كان تالفًا/مبللًا.",
+        "افحص وصلة Flange في الـ Remote واستبدلها إن تلفت.",
+        "استبدل بالترتيب: Remote ← صندوق التغذية ← كابل CT.",
+        "صفّر الإشارة (Ctrl+Alt+Z أو Alt+Z) وأعد الاختبار."
+      ]
+    },
+    {
+      code: "E-02", cat: "hw", title: "Encoder — لا عدّادات للفات", page: "ص 124",
+      symptom: "المفتاح يلف لكن البرنامج لا يسجّل أي لفات.",
+      causes: [
+        "البرنامج في وضع Torque Time بدل Torque Turn.",
+        "كابل المشفّر تالف أو ملوث بالزيت/الماء.",
+        "الجلبة المسننة (Knurl Sleeve) مرتخية على عمود المشفّر.",
+        "مصادر أخرى: Remote، صندوق التغذية، كابل CT."
+      ],
+      fix: [
+        "تأكد أن نوع البرنامج Torque Turn وليس Torque Time.",
+        "افحص الكابل والموصل من التلف والرطوبة.",
+        "اختبر المشفّر يدويًا من داخل البرنامج.",
+        "اربط الجلبة المسننة أو بدّلها.",
+        "ثم استبدل: Remote ← صندوق التغذية ← كابل CT."
+      ]
+    },
+    {
+      code: "E-03", cat: "hw", title: "Proximity Switch — لا عدّادات", page: "ص 125",
+      symptom: "لا تُسجَّل لفات عند استخدام الحساس التقاربي.",
+      causes: [
+        "البرنامج في وضع Torque Time.",
+        "الكابل أو الموصل تالف/ملوث بالزيت أو الماء.",
+        "نهاية المغناطيس في الحساس مكسورة أو تالفة.",
+        "الجلبة المسننة مرتخية على عمود المشفّر.",
+        "Remote أو صندوق التغذية أو كابل CT."
+      ],
+      fix: [
+        "تأكد من وضع Torque Turn.",
+        "افحص الكابل والموصل.",
+        "افحص نهاية المغناطيس ألا تكون مكسورة.",
+        "اختبر الحساس يدويًا من البرنامج.",
+        "اربط الجلبة ثم استبدل المصادر بالترتيب."
+      ]
+    },
+    {
+      code: "E-04", cat: "hw", title: "Dump Valve — لا يفتح / لا يوقف الربط", page: "ص 126",
+      symptom: "عزم الإيقاف يتحقق لكن المفتاح يستمر في الشد ولا يفتح الصمام.",
+      causes: [
+        "صمام VVO1 عالق.",
+        "كابل الصمام مقطوع أو تالف.",
+        "صندوق التغذية لا يغذي دائرة الصمام.",
+        "الـ Remote لا يرسل أمر الفتح."
+      ],
+      fix: [
+        "أدخل دبوسًا صغيرًا في الثقب بساق VVO1 لتحريك الصمام يدويًا.",
+        "إن لم يفتح → استخدم الصمام الاحتياطي.",
+        "افحص الكابل واستبدله إن كان مقطوعًا ثم أعد اختبار الدائرة.",
+        "اختبر: إن لم يضئ الأحمر مع الصمام → استبدل صندوق التغذية.",
+        "إن استمر → استبدل الـ Remote بوحدة احتياطية وأعد الاختبار."
+      ]
+    },
+    {
+      code: "E-05", cat: "hw", title: "Com Port Error — رسالة خطأ في شاشة البدء", page: "ص 127",
+      symptom: "رسالة Com Port Error تظهر عند محاولة الاتصال بالنظام.",
+      causes: [
+        "كابل CT غير محكم أو تالف.",
+        "كابل Serial أو منفذ COM في الحاسوب تالف.",
+        "كابل Netcom معيب.",
+        "الـ Remote أو صندوق التغذية معيب.",
+        "الحاسوب نفسه."
+      ],
+      fix: [
+        "افصل كابل CT وأعد توصيله.",
+        "افحص كابل CT وتأكد من إحكام الطرفين.",
+        "افحص كابل Serial ودبابيس المنفذ؛ إن تلفت → استبدل الحاسوب.",
+        "استبدل كابل Netcom.",
+        "استبدل الـ Remote.",
+        "استبدل صندوق التغذية.",
+        "أخيرًا استبدل الحاسوب."
+      ]
+    },
+    {
+      code: "E-06", cat: "hw", title: "تجمّد البرنامج بسبب شريط المهام", page: "ص 128",
+      symptom: "البرنامج لا يستجيب، والشريط العلوي للنافذة رمادي.",
+      causes: [
+        "نقرة بالفأرة داخل شريط المهام السفلي → Windows يعلّق البرنامج."
+      ],
+      fix: [
+        "انظر إلى الشريط العلوي: رمادي = البرنامج مجمّد.",
+        "انقر على الشريط العلوي حتى يعود أزرق.",
+        "انقر مزدوجًا أيقونة CT3000 في شريط المهام.",
+        "أكمل العمل من أي زر برمجي.",
+        "وقاية: أبعد مؤشر الفأرة عن شريطي المهام العلوي والسفلي."
+      ]
+    },
+    {
+      code: "E-07", cat: "hw", title: "Alarm Trip — إنذار عزم قبل التسجيل", page: "ص 37–107",
+      symptom: "إنذار عزم يظهر قبل بدء الربط، أو رفض بدء التسجيل مع قراءة عزم ثابتة.",
+      causes: [
+        "الخلية محمّلة أو كابلها مضغوط.",
+        "رطوبة أو زيت داخل الكابل.",
+        "الإشارة غير مصفّرة.",
+        "Sensitivity غير صحيحة.",
+        "عيب في الخلية أو الـ Remote أو الكابل."
+      ],
+      fix: [
+        "أزل أي حمل ميكانيكي عن الخلية.",
+        "افحص الكابل والوصلة.",
+        "صفّر الإشارة (Ctrl+Alt+Z أو Alt+Z).",
+        "تحقق من Sensitivity مقابل Cal Sheet.",
+        "إن استمر الإنذار: افحص الخلية ثم الكابل ثم الـ Remote."
+      ]
+    },
+    {
+      code: "E-08", cat: "hw", title: "لا يبدأ التسجيل / لا يظهر رسم", page: "ص 37–107",
+      symptom: "يبدأ الربط لكن لا يظهر منحنى على الشاشة.",
+      causes: [
+        "لم يُضغط زر Start a Makeup.",
+        "خيار Automatic Start ينتظر ¼ عزم الإيقاف أو 1/8 لفة.",
+        "البرنامج في وضع Torque Time أو إعداد خاطئ."
+      ],
+      fix: [
+        "اضغط Start a Makeup يدويًا.",
+        "إن كان Automatic Start مفعّلًا فانتظر تجاوز العتبة.",
+        "راجع Job Options ونوع البرنامج.",
+        "تأكد من وصول إشارتي العزم واللفات."
+      ]
+    },
+    {
+      code: "E-09", cat: "hw", title: "This job is empty — رسالة مجلد فارغ", page: "ص 37–107",
+      symptom: "عند اختيار مجلد وظيفة تظهر رسالة أن الوظيفة فارغة.",
+      causes: [
+        "المجلد (من أصل 100 مجلد) لا يحتوي وظيفة محفوظة."
+      ],
+      fix: [
+        "اختر مجلدًا آخر يحمل وظيفة.",
+        "أو أدخل قيم الوظيفة واحفظها قبل البدء.",
+        "هذه رسالة معلومات وليست عطلًا."
+      ]
+    },
+    {
+      code: "G-01", cat: "graph", title: "8RD — Cross-thread (ربط متصالب)", page: "ص 132",
+      symptom: "الوصول إلى Optimum بعد لفة واحدة تقريبًا بدل 3 لفات أو أكثر.",
+      causes: [
+        "بدء الربط بزاوية خاطئة.",
+        "عدم عمل شد مبدئي بـ Strap Wrench.",
+        "عدم تفعيل Min Turns = 1 لكشف التصالب.",
+        "أسنان متسخة أو تالفة."
+      ],
+      fix: [
+        "ارفض الرسم فورًا.",
+        "افك الوصلة وافحص الأسنان (Pin وBox).",
+        "أعد الربط بعد تصحيح وضع البداية.",
+        "فعّل Min Turns = 1 في 8RD.",
+        "استبدل الوصلة إن كانت الأسنان تالفة."
+      ]
+    },
+    {
+      code: "G-02", cat: "graph", title: "8RD — Collar Turned (دوران الكولار)", page: "ص 132",
+      symptom: "تقلبات وهبوط في الرسم أثناء الربط مع دوران الكولار.",
+      causes: [
+        "الـ Backup غير مشدود فيدور الكولار مع الأنبوب."
+      ],
+      fix: [
+        "سجّل التعليق Collar Turned.",
+        "أوقف الربط وأعد ضبط الـ Backup.",
+        "أعد الربط وراقب الرسم التالي."
+      ]
+    },
+    {
+      code: "G-03", cat: "graph", title: "8RD — Galling (تآكل الأسنان)", page: "ص 133",
+      symptom: "صعود وهبوط متكرر في الرسم دون حركة كولار.",
+      causes: [
+        "احتكاك معدني مباشر بين الأسنان.",
+        "معجون غير كافٍ أو غير مناسب.",
+        "أسنان تالفة مسبقًا."
+      ],
+      fix: [
+        "أوقف الربط فورًا.",
+        "افك الوصلة وافحص الأسنان.",
+        "ارفض الوصلة — Galling لا يُقبل.",
+        "استبدل الوصلة إن تلفت الأسنان.",
+        "تحقق من نوع وكمية المعجون."
+      ]
+    },
+    {
+      code: "G-04", cat: "graph", title: "8RD — Elevator Spike (اصطدام الرفّاعة)", page: "ص 134",
+      symptom: "ارتفاع عمودي مفاجئ في الرسم بعد نحو 4 لفات.",
+      causes: [
+        "الرفّاعة تنزل وتلامس أعلى الوصلة أثناء الربط."
+      ],
+      fix: [
+        "لا تقبل الرسم كما هو.",
+        "ارفع الرفّاعة وأعد الشد.",
+        "علّق Elevator Hit Pipe إن كان الارتفاع مبكرًا فقط.",
+        "لا تدع الرفّاعة تلامس الوصلة عند بدء الكتف."
+      ]
+    },
+    {
+      code: "G-05", cat: "graph", title: "VAM — Yielding (خضوع الكتف)", page: "ص 144",
+      symptom: "نهاية المنحنى تتراخى للأسفل، وDelta Turns غالبًا ≥ .100.",
+      causes: [
+        "خضوع معدن الكتف بسبب عزم زائد.",
+        "وصلة أو مادة غير مناسبة للعزم المطلوب."
+      ],
+      fix: [
+        "ارفض الرسم وافك الوصلة.",
+        "افحص Pin وBox خصوصًا داخل كتف الكولار.",
+        "أعد الربط بعد الفحص.",
+        "راقب Delta Turns في الإعادة."
+      ]
+    },
+    {
+      code: "G-06", cat: "graph", title: "VAM — Dope Squeeze (انضغاط المعجون)", page: "ص 145",
+      symptom: "الكتف يقع تحت انخفاض في الرسم.",
+      causes: [
+        "انضغاط المعجون عند الكتف.",
+        "حلقات تفلون داخل الكولار.",
+        "وصلات Grant Prideco TC-II / TC4S."
+      ],
+      fix: [
+        "ارفض الرسم وافك الوصلة.",
+        "نظّف الأسنان وأعد المعجون بالكمية الصحيحة.",
+        "افحص الأسطح ثم أعد الربط."
+      ]
+    },
+    {
+      code: "G-07", cat: "graph", title: "VAM — Shoulder High (كتف مرتفع)", page: "ص 146",
+      symptom: "الكتف أعلى من 70% من Optimum.",
+      causes: [
+        "عزم زائد عند لحظة الكتف.",
+        "سطح/معجون يرفع العزم."
+      ],
+      fix: [
+        "ارفض الرسم وافك الوصلة.",
+        "افحص الأسطح.",
+        "أعد الربط — غالبًا يعود الكتف داخل الصندوق."
+      ]
+    },
+    {
+      code: "G-08", cat: "graph", title: "VAM — Shoulder Low (كتف منخفض)", page: "ص 147",
+      symptom: "الكتف أقل من 5% من Optimum.",
+      causes: [
+        "كتف مبكر أو دخول خاطئ في البداية."
+      ],
+      fix: [
+        "ارفض الرسم وافك الوصلة.",
+        "افحص Pin وBox.",
+        "أعد الربط — غالبًا يتحسن الرسم."
+      ]
+    },
+    {
+      code: "G-09", cat: "graph", title: "K-Fox — Pre-engagement (كتف مسبق)", page: "ص 148–149",
+      symptom: "ظهور كتف مسبق قبل الوصول إلى منطقة الكتف المتوقعة.",
+      causes: [
+        "طبيعة وصلة K-Fox.",
+        "يظهر غالبًا في أول ربط فقط، لا في الإعادات."
+      ],
+      fix: [
+        "تحقق من سجل الوصلة: هل رُبطت من قبل؟",
+        "إن كان أول ربط فقد يكون السلوك طبيعيًا.",
+        "إن خرج الكتف عن الصندوق أو خضع → رفض وفك وفحص."
+      ]
+    },
+    {
+      code: "G-10", cat: "graph", title: "K-Bear — Yielding (خضوع)", page: "ص 150",
+      symptom: "تراخي نهاية منحنى K-Bear (خضوع الكتف).",
+      causes: [
+        "عزم زائد أو خضوع المعدن.",
+        "سرعة دوران عالية قبل الكتف.",
+        "شد مبدئي غير كافٍ."
+      ],
+      fix: [
+        "ارفض الرسم وافك وافحص.",
+        "لا تتجاوز 6 RPM واخفض إلى 3 قبل الكتف.",
+        "اعمل شدًا مبدئيًا بـ Strap Wrench.",
+        "استخدم معجون API 72733."
+      ]
+    },
+    {
+      code: "G-11", cat: "graph", title: "Exxon — فشل شرط الموضع/العزم", page: "ص 136",
+      symptom: "بلوغ T-Max قبل العلامة الصفراء/البيضاء، أو تجاوز أكثر من ½ لفة داخل الأحمر دون T-Min.",
+      causes: [
+        "عدم مطابقة علامة الموضع (D1/D2) مع نافذة العزم (T-Min/T-Max)."
+      ],
+      fix: [
+        "ارفض الرسم وافك الوصلة.",
+        "راجع D1/D2 وT-Min/T-Max من كتاب Exxon.",
+        "أعد الربط مع مراقبة الموضع والعزم معًا.",
+        "وثّق القرار في Hand Chart."
+      ]
+    },
+    {
+      code: "G-12", cat: "graph", title: "Backups Slipped — انزلاق الـ Backup", page: "ص 58–59",
+      symptom: "هبوط عزم مبكر، أو انزلاق بعد الكتف مع عدم تحقق Delta Turns.",
+      causes: [
+        "انزلاق الـ Backup أثناء الربط."
+      ],
+      fix: [
+        "إن كان الانزلاق مبكرًا: علّق Backups Slipped وتابع.",
+        "إن كان بعد الكتف وDelta Turns خارج الحدود: افك وأعد الربط.",
+        "أعد ضبط الـ Backup ووثّق في Hand Chart."
+      ]
+    }
+  ];
+
+  const errorList = $("#errorList");
+  const errorSearch = $("#errorSearch");
+  const errorCount = $("#errorCount");
+  const errorButtons = $$(".error-filters button");
+  let errorCat = "all";
+
+  function renderErrors() {
+    if (!errorList) return;
+    const q = (errorSearch && errorSearch.value ? errorSearch.value : "").trim().toLowerCase();
+    errorList.innerHTML = "";
+    let shown = 0;
+    errors.forEach(err => {
+      const hay = [err.code, err.title, err.symptom, err.causes.join(" "), err.fix.join(" ")]
+        .join(" ").toLowerCase();
+      if (errorCat !== "all" && err.cat !== errorCat) return;
+      if (q) {
+        if (/^[a-z0-9.\- ]+$/i.test(q)) {
+          const esc = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          if (!new RegExp("(^|[^a-z0-9])" + esc + "([^a-z0-9]|$)", "i").test(hay)) return;
+        } else if (hay.indexOf(q) === -1) {
+          return;
+        }
+      }
+      shown++;
+
+      const pageNum = err.page.replace(/^ص\s*/, "");
+      const card = document.createElement("details");
+      card.className = "err-card";
+      const summary = document.createElement("summary");
+      summary.innerHTML =
+        '<span class="err-code ' + err.cat + '">' + err.code + '</span>' +
+        '<span class="err-title">' + err.title + '</span>' +
+        '<span class="err-page">ص <bdi>' + pageNum + '</bdi></span>';
+      const body = document.createElement("div");
+      body.className = "err-body";
+      const symptom = document.createElement("p");
+      symptom.className = "err-symptom";
+      symptom.innerHTML = "<strong>الأعراض:</strong> " + err.symptom;
+      const cols = document.createElement("div");
+      cols.className = "err-cols";
+      const causes = document.createElement("div");
+      causes.innerHTML = "<strong>الأسباب المحتملة</strong><ul>" +
+        err.causes.map(c => "<li>" + c + "</li>").join("") + "</ul>";
+      const fix = document.createElement("div");
+      fix.innerHTML = "<strong>خطوات الإصلاح</strong><ol>" +
+        err.fix.map(f => "<li>" + f + "</li>").join("") + "</ol>";
+      cols.append(causes, fix);
+      body.append(symptom, cols);
+      card.append(summary, body);
+      errorList.appendChild(card);
+    });
+    if (!shown) {
+      const empty = document.createElement("div");
+      empty.className = "err-empty";
+      empty.textContent = "لا توجد أخطاء مطابقة لبحثك.";
+      errorList.appendChild(empty);
+    }
+    if (errorCount) {
+      errorCount.innerHTML = "المعروض <bdi dir=\"ltr\">" + shown + " / " + errors.length + "</bdi>";
+      errorCount.title = "عدد الأخطاء المعروضة من الإجمالي";
+    }
+  }
+
+  renderErrors();
+  errorSearch && errorSearch.addEventListener("input", renderErrors);
+  errorButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      errorCat = btn.dataset.filter;
+      errorButtons.forEach(b => b.classList.toggle("is-active", b === btn));
+      renderErrors();
+    });
+  });
+
+  // deep link: ?err=E-04 opens that error card
+  const errParam = new URLSearchParams(window.location.search).get("err");
+  if (errParam && errorList) {
+    const target = Array.from(errorList.querySelectorAll(".err-card")).find(card => {
+      const code = card.querySelector(".err-code");
+      return code && code.textContent.trim().toLowerCase() === errParam.trim().toLowerCase();
+    });
+    if (target) {
+      target.open = true;
+      setTimeout(() => target.scrollIntoView({ behavior: "instant", block: "center" }), 350);
+    }
+  }
+
+  /* =========================================================
      QUIZ
      ========================================================= */
   const quiz = [
