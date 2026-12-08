@@ -242,13 +242,20 @@
       placed.push({ ln, ly, ty: ly });
     });
     // keep labels readable when criteria sit close together
-    placed.sort((a, b) => a.ly - b.ly);
+    placed.forEach(p => { p.ty = Math.min(Math.max(p.ty, T + 9), T + ih - 11); });
+    placed.sort((a, b) => a.ty - b.ty);
     for (let i = 1; i < placed.length; i++) {
-      if (placed[i].ty - placed[i - 1].ty < 12) placed[i].ty = placed[i - 1].ty + 12;
+      if (placed[i].ty - placed[i - 1].ty < 16) placed[i].ty = placed[i - 1].ty + 16;
+    }
+    if (placed.length) {
+      const over = placed[placed.length - 1].ty - (T + ih - 10);
+      if (over > 0) placed.forEach(p => { p.ty -= over; });
     }
     placed.forEach(p => {
-      const ty = Math.min(Math.max(p.ty, T + 7), T + ih - 11);
-      const t = el("text", { x: W - R + 8, y: ty + 3, "text-anchor": "start", class: "g-crit" });
+      const t = el("text", {
+        x: W - R + 8, y: p.ty + 3, "text-anchor": "start",
+        direction: "ltr", class: "g-crit"
+      });
       t.textContent = p.ln.label;
       svg.appendChild(t);
     });

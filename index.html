@@ -14,6 +14,22 @@
 <body>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 
+<section class="print-cover" aria-hidden="true">
+  <p class="pc-kicker">دورة تدريبية ميدانية</p>
+  <h1>Contech CT3000<br>Torque Turn</h1>
+  <p class="pc-sub">من الصفر إلى الاحتراف — العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال بشرح عربي مبسّط.</p>
+  <ul>
+    <li>الوحدة 1 — الأساسيات والمصطلحات</li>
+    <li>الوحدة 2 — العتاد والتركيب</li>
+    <li>الوحدة 3 — البرمجيات وإدخال القيم</li>
+    <li>الوحدة 4 — قراءة الرسوم والحكم</li>
+    <li>الوحدة 5 — التقارير الأربعة</li>
+    <li>الوحدة 6 — الأعطال والمسؤوليات + فهرس 21 خطأ</li>
+    <li>الملحق المرجعي · مسرد المصطلحات · الاختبار النهائي</li>
+  </ul>
+  <p class="pc-foot">إعداد تعليمي عربي اعتمادًا على دليل Tesco Offshore Services الخاص بنظام CT3000 — للاستخدام التدريبي الميداني.</p>
+</section>
+
 <header class="topbar">
   <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
   <a class="brand" href="#intro">
@@ -29,6 +45,7 @@
       <span class="progress-track"><i id="progressBar"></i></span>
     </div>
     <button class="icon-btn" id="printBtn" aria-label="طباعة الكورس">🖨</button>
+    <a class="icon-btn pdf-btn" href="ct3000-course.pdf" download aria-label="تحميل الكورس كملف PDF" title="تحميل PDF">PDF</a>
     <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
   </div>
 </header>
@@ -67,6 +84,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#m1">ابدأ الدرس الأول</a>
           <a class="btn btn-ghost" href="#quiz">جرّب الاختبار</a>
+          <a class="btn btn-ghost" href="ct3000-course.pdf" download>تحميل PDF</a>
         </div>
         <ul class="hero-stats">
           <li><strong>6</strong><span>وحدات تدريبية</span></li>
@@ -452,7 +470,7 @@
             .bar.alt{fill:var(--amber)}
             .bar.red{fill:var(--red);opacity:.85}
             .t{fill:#fff;font:700 14px Tajawal,sans-serif}
-            .cap{fill:var(--diagram-muted);font:500 12px Tajawal,sans-serif}
+            .cap{fill:var(--diagram-muted);font:500 12px Tajawal,sans-serif;direction:ltr;unicode-bidi:isolate}
           </style>
           <rect class="bar red" x="60" y="18" width="500" height="34" rx="8"/>
           <text class="t" x="310" y="40" text-anchor="middle">Window — هامش أمان أعلى</text>
@@ -465,7 +483,7 @@
           <rect class="bar" x="60" y="210" width="140" height="34" rx="8" opacity=".55"/>
           <text class="t" x="130" y="232" text-anchor="middle">Minimum</text>
           <rect class="bar" x="60" y="258" width="70" height="24" rx="6" opacity=".35"/>
-          <text class="cap" x="145" y="275">Reference — بداية الرسم</text>
+          <text class="cap" x="145" y="275" direction="ltr">Reference — بداية الرسم</text>
         </svg>
         <figcaption>القاعدة: Window &gt; Maximum &gt; Optimum ≥ Dump &gt; Minimum &gt; Reference.</figcaption>
       </figure>
@@ -863,7 +881,7 @@
         <span id="errorCount" class="muted"></span>
       </div>
       <div id="errorList" class="error-list"></div>
-      <p class="muted">اضغط على أي بطاقة لعرض الأسباب وخطوات الإصلاح كاملة. البطاقات مرتّبة من أخطر الأعطال وأكثرها شيوعًا.</p>
+      <p class="muted no-print">اضغط على أي بطاقة لعرض الأسباب وخطوات الإصلاح كاملة. البطاقات مرتّبة من أخطر الأعطال وأكثرها شيوعًا.</p>
 
       <h3 class="block-title">6.2 جدول تشخيص سريع</h3>
       <div class="table-wrap">
