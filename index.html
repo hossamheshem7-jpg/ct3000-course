@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كورس Contech CT3000 — من الصفر إلى الاحتراف</title>
+<meta name="description" content="كورس عربي متكامل لنظام Contech CT3000 Torque Turn: الأساسيات، العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال — من الصفر إلى الاحتراف.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  <a class="brand" href="#intro">
+    <span class="brand-mark" aria-hidden="true">CT</span>
+    <span class="brand-text">
+      <strong>CT3000</strong>
+      <small>Torque Turn Course</small>
+    </span>
+  </a>
+  <div class="top-actions">
+    <div class="progress-pill" title="تقدّمك في الكورس">
+      <span id="progressText">0%</span>
+      <span class="progress-track"><i id="progressBar"></i></span>
+    </div>
+    <button class="icon-btn" id="printBtn" aria-label="طباعة الكورس">🖨</button>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">🌙</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <nav class="side-nav" aria-label="فهرس الكورس">
+      <p class="side-label">محتوى الكورس</p>
+      <a href="#intro" class="side-link">مقدمة الكورس</a>
+      <a href="#m1" class="side-link" data-module="m1"><span class="num">1</span> الأساسيات والمصطلحات</a>
+      <a href="#m2" class="side-link" data-module="m2"><span class="num">2</span> العتاد والتركيب</a>
+      <a href="#m3" class="side-link" data-module="m3"><span class="num">3</span> البرمجيات وإدخال القيم</a>
+      <a href="#m4" class="side-link" data-module="m4"><span class="num">4</span> قراءة الرسوم والحكم</a>
+      <a href="#m5" class="side-link" data-module="m5"><span class="num">5</span> التقارير الأربعة</a>
+      <a href="#m6" class="side-link" data-module="m6"><span class="num">6</span> الأعطال والمسؤوليات</a>
+      <a href="#appendix" class="side-link">الملحق المرجعي</a>
+      <a href="#glossary" class="side-link">مسرد المصطلحات</a>
+      <a href="#quiz" class="side-link">الاختبار النهائي</a>
+      <a href="#finish" class="side-link">الخاتمة</a>
+    </nav>
+    <div class="side-card">
+      <strong>مسارك</strong>
+      <p>6 وحدات • تمارين • اختبار • شهادة إتمام ذاتية</p>
+      <div class="side-progress"><i id="sideProgress"></i></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <!-- ============ HERO / INTRO ============ -->
+    <section id="intro" class="hero">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">دورة تدريبية ميدانية</p>
+        <h1>نظام <span>Contech CT3000</span><br>من الصفر إلى الاحتراف</h1>
+        <p class="lead">تعلّم مراقبة عزم ولفات ربط أنابيب التغليف والأنابيب (Casing &amp; Tubing): العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال — بشرح عربي مبسّط ورسوم توضيحية.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#m1">ابدأ الدرس الأول</a>
+          <a class="btn btn-ghost" href="#quiz">جرّب الاختبار</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>6</strong><span>وحدات تدريبية</span></li>
+          <li><strong>40+</strong><span>مصطلحًا فنيًا</span></li>
+          <li><strong>12</strong><span>سؤال اختبار</span></li>
+          <li><strong>174</strong><span>صفحة مصدر</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>قبل أن تبدأ</h2>
+        <p>هذا الكورس مخصص للمشغّلين الجدد ولمن يريد ترتيب معرفته. لا يفترض أي خبرة سابقة.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-icon">🎯</div>
+          <h3>لمن هذا الكورس؟</h3>
+          <ul class="ticks">
+            <li>مشغّل Torque Turn مبتدئ تمامًا.</li>
+            <li>فني صيانة أو كهرباء يريد فهم النظام.</li>
+            <li>مهندس حفر/أنابيب يريد قراءة التقارير.</li>
+            <li>أي شخص يستعد لمقابلة عمل ميدانية.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-icon">🧭</div>
+          <h3>كيف تدرس؟</h3>
+          <ol class="steps-mini">
+            <li>اقرأ الوحدة بالترتيب دون تخطٍّ.</li>
+            <li>تأمّل الرسوم — فهي جوهر الفهم.</li>
+            <li>أجب عن تمرين الوحدة قبل الانتقال.</li>
+            <li>علّم الوحدة كمكتملة لتتابع تقدمك.</li>
+            <li>اختم بالاختبار النهائي.</li>
+          </ol>
+        </article>
+        <article class="card">
+          <div class="card-icon">⏱</div>
+          <h3>الوقت المتوقع</h3>
+          <p>من <strong>3 إلى 5 ساعات</strong> دراسة مركزة، أو أسبوع بمعدل 45 دقيقة يوميًا.</p>
+          <p class="muted">يفضّل أن تعيد الوحدة الرابعة (الرسوم) مرتين — فهي أهم مهارة ميدانية.</p>
+        </article>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>ملاحظة مصدرية:</strong>
+        <p>المحتوى التعليمي مستند إلى دليل تشغيل <em>Contech CT3000 System Manual</em> (نسخة Tesco Offshore Services، 174 صفحة، برنامج Active Torque 7.00.05). الشرح والصياغة تعليمية، وأرقام الصفحات مذكورة في الملحق للرجوع. هذا الكورس لا يغني عن النسخة الرسمية من الشركة المصنّعة أو تدريب معتمد.</p>
+      </div>
+      <div class="callout callout-warn">
+        <strong>تنبيه سلامة:</strong>
+        <p>كل الأرقام الواردة أمثلة تعليمية. قيم العزم واللفات الفعلية تُؤخذ دائمًا من <strong>مصنّع الوصلة</strong> ومن <strong>ممثل الأنابيب</strong> على الموقع، ولا تُخمَّن أبدًا.</p>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 1 ============ -->
+    <section id="m1" class="module">
+      <header class="module-head">
+        <div class="module-badge">01</div>
+        <div>
+          <p class="eyebrow">الوحدة الأولى</p>
+          <h2>الأساسيات والمصطلحات</h2>
+          <p>ما هو Torque Turn؟ ولماذا لا يكفي "إحساس" المشغّل؟</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m1">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <div class="lesson-grid">
+        <article class="lesson">
+          <h3>1.1 الفكرة ببساطة</h3>
+          <p>تخيّل أنك تُغلق غطاء زجاجة: تلفّه عدة <strong>لفات</strong> حتى يلامس الحافة، ثم تشدّه بقوة معينة ليُحكم الإغلاق. لو شددت أكثر من اللازم يتشقق الغطاء، ولو شددت أقل يتسرب السائل.</p>
+          <p>هذا بالضبط ما يحدث عند ربط أنابيب النفط: كل وصلة تحتاج <strong>عدد لفات محددًا</strong> و<strong>عزم شد محددًا</strong>. ونظام <strong>Torque Turn</strong> هو "العين" التي تراقب الرقمين لحظة بلحظة وترسمهما.</p>
+          <figure class="quote-figure">
+            <blockquote>الوصلة الجيدة ليست التي "تبدو" محكمة، بل التي يُثبت رسمها أنها مطابقة.</blockquote>
+          </figure>
+        </article>
+
+        <article class="lesson">
+          <h3>1.2 لماذا هذا النظام مهم؟</h3>
+          <p>الأنابيب تُركّب وصلةً وصلة ثم تنزل آلاف الأمتار تحت الأرض. أي وصلة رُبطت خطأً تعني:</p>
+          <ul class="bullets">
+            <li>تسريب غاز أو سوائل،</li>
+            <li>انفصال الوصلة تحت الأرض،</li>
+            <li>تكلفة إصلاح قد تصل لملايين الدولارات.</li>
+          </ul>
+          <p>لذلك لا يُقبل الربط "بالإحساس" — بل يجب أن يكون <strong>مراقَبًا وموثقًا ومطبوعًا</strong> في تقرير.</p>
+        </article>
+      </div>
+
+      <h3 class="block-title">1.3 ماذا يقيس النظام؟</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>القياس</th><th>المعنى</th><th>الوحدة</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Torque</strong></td><td>قوة الشد/اللي المطبقة على الوصلة</td><td>ft-lbs</td></tr>
+            <tr><td><strong>Turns</strong></td><td>عدد اللفات</td><td>لفة</td></tr>
+            <tr><td><strong>Time</strong></td><td>الزمن</td><td>ثانية</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">الرسم الأساسي هو <strong>Torque × Turns</strong>: منحنى يصعد مع كل لفة حتى "نقطة الكتف"، ثم يرتفع بحدّة حتى عزم الإغلاق.</p>
+
+      <h3 class="block-title">1.4 مكوّنات النظام (نظرة سريعة)</h3>
+      <div class="grid grid-3 compact">
+        <div class="chip-card"><span>💻</span><div><strong>الحاسوب</strong><p>يشغّل Active Torque ويرسم المنحنى.</p></div></div>
+        <div class="chip-card"><span>⚖️</span><div><strong>Load Cell</strong><p>حساس يقيس العزم.</p></div></div>
+        <div class="chip-card"><span>🔄</span><div><strong>Encoder</strong><p>يعدّ اللفات.</p></div></div>
+        <div class="chip-card"><span>📦</span><div><strong>Remote</strong><p>يجمع الإشارات ويضيء أخضر/أحمر.</p></div></div>
+        <div class="chip-card"><span>🚿</span><div><strong>Dump Valve</strong><p>يفتح عند عزم الإيقاف فيوقف الربط.</p></div></div>
+        <div class="chip-card"><span>🔧</span><div><strong>Power Tong</strong><p>المفتاح الهيدروليكي الذي يلف الأنبوب.</p></div></div>
+      </div>
+
+      <h3 class="block-title">1.5 المصطلحات الأساسية</h3>
+      <dl class="term-grid">
+        <div class="term"><dt>Pin / Box</dt><dd>الطرف الذكري (المسمار) / الأنثوي (الصامولة) للوصلة.</dd></div>
+        <div class="term"><dt>Makeup</dt><dd>عملية الربط نفسها.</dd></div>
+        <div class="term"><dt>Shoulder</dt><dd>لحظة تلامس سطحَي المعدن وتوقف تقدّم اللفات.</dd></div>
+        <div class="term"><dt>Turns</dt><dd>عدد اللفات الكلي من بداية الربط.</dd></div>
+        <div class="term"><dt>Delta Turns</dt><dd>اللفات من نقطة الكتف حتى الذروة — أهم رقم للحكم.</dd></div>
+        <div class="term"><dt>Optimum</dt><dd>العزم المستهدف المثالي.</dd></div>
+        <div class="term"><dt>Minimum</dt><dd>أقل عزم مقبول.</dd></div>
+        <div class="term"><dt>Maximum</dt><dd>أعلى عزم مسموح — لا يُتجاوز.</dd></div>
+        <div class="term"><dt>Dump</dt><dd>العزم الذي عنده يفتح الصمام فيوقف الربط.</dd></div>
+        <div class="term"><dt>Window</dt><dd>سقف أعلى من Maximum كهامش أمان.</dd></div>
+        <div class="term"><dt>Reference</dt><dd>العزم الذي يبدأ عنده رسم المنحنى.</dd></div>
+        <div class="term"><dt>Cross-threading</dt><dd>ربط متصالب — أسنان تدخل في غير مسارها.</dd></div>
+        <div class="term"><dt>Dope</dt><dd>معجون تشحيم على الأسنان لتقليل الاحتكاك.</dd></div>
+        <div class="term"><dt>Back Out</dt><dd>فك الوصلة وإخراجها.</dd></div>
+      </dl>
+
+      <h3 class="block-title">1.6 دورة العمل في 8 خطوات</h3>
+      <ol class="timeline">
+        <li><span>1</span><div><strong>إنشاء وظيفة</strong><p>إدخال قيم العزم واللفات.</p></div></li>
+        <li><span>2</span><div><strong>معايرة خلية الحمل</strong><p>وتصفير الإشارة قبل البدء.</p></div></li>
+        <li><span>3</span><div><strong>Start</strong><p>بدء التسجيل ورسم المنحنى.</p></div></li>
+        <li><span>4</span><div><strong>الربط</strong><p>المفتاح يلف الأنبوب والمنحنى يصعد.</p></div></li>
+        <li><span>5</span><div><strong>Shoulder</strong><p>انحناءة واضحة عند تلامس المعدن.</p></div></li>
+        <li><span>6</span><div><strong>Dump</strong><p>الصمام يفتح عند عزم الإيقاف.</p></div></li>
+        <li><span>7</span><div><strong>الفحص</strong><p>Delta Turns والكتف ضمن الحدود؟</p></div></li>
+        <li><span>8</span><div><strong>القرار</strong><p>قبول أو رفض + تعليق + تقرير.</p></div></li>
+      </ol>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 1 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> ما الفرق بين Turns وDelta Turns؟</p>
+          <p class="answer">Turns = كل اللفات من البداية. Delta Turns = اللفات من الكتف حتى الذروة فقط.</p>
+          <p><strong>2.</strong> ماذا يفعل Dump Valve ولماذا هو مهم؟</p>
+          <p class="answer">يفتح عند عزم الإيقاف فيوقف المفتاح فورًا، ويمنع فرط الشد حتى لو انشغل المشغّل.</p>
+          <p><strong>3.</strong> لماذا لا يكفي "إحساس" المشغّل؟</p>
+          <p class="answer">لأن العزم غير مرئي، والسرعة عالية، والعميل يطلب إثباتًا مطبوعًا، والرسم هو الدليل عند الفشل.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ MODULE 2 ============ -->
+    <section id="m2" class="module">
+      <header class="module-head">
+        <div class="module-badge">02</div>
+        <div>
+          <p class="eyebrow">الوحدة الثانية</p>
+          <h2>العتاد والتركيب (Rig Up)</h2>
+          <p>اعرف كل قطعة، ومدخلها، وقاعدة تركيبها الآمنة.</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m2">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <h3>2.1 خريطة النظام</h3>
+      <figure class="diagram">
+        <svg viewBox="0 0 820 380" role="img" aria-label="مخطط مكوّنات نظام CT3000">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+            </marker>
+            <style>
+              .bx{fill:var(--diagram-box);stroke:var(--diagram-line);stroke-width:1.6;rx:12}
+              .lbl{fill:var(--diagram-text);font:600 15px Tajawal,sans-serif}
+              .sm{fill:var(--diagram-muted);font:500 12px Tajawal,sans-serif}
+              .ln{stroke:var(--diagram-line);stroke-width:1.8;fill:none;marker-end:url(#arrow)}
+            </style>
+          </defs>
+          <!-- laptop -->
+          <g>
+            <rect class="bx" x="40" y="40" width="190" height="92" rx="12"/>
+            <text class="lbl" x="135" y="78" text-anchor="middle">حاسوب Dell LXFR</text>
+            <text class="sm" x="135" y="100" text-anchor="middle">برنامج Active Torque</text>
+            <text class="sm" x="135" y="118" text-anchor="middle">رسم + تقارير</text>
+          </g>
+          <!-- power -->
+          <g>
+            <rect class="bx" x="40" y="230" width="190" height="92" rx="12"/>
+            <text class="lbl" x="135" y="268" text-anchor="middle">صندوق التغذية</text>
+            <text class="sm" x="135" y="290" text-anchor="middle">Power Supply Box</text>
+            <text class="sm" x="135" y="308" text-anchor="middle">Class 2 Group E/F/G</text>
+          </g>
+          <!-- remote -->
+          <g>
+            <rect class="bx" x="330" y="120" width="200" height="110" rx="12"/>
+            <text class="lbl" x="430" y="158" text-anchor="middle">الوحدة البعيدة</text>
+            <text class="sm" x="430" y="180" text-anchor="middle">CT3000 Remote</text>
+            <text class="sm" x="430" y="198" text-anchor="middle">5 مداخل + هواء تنقية</text>
+            <text class="sm" x="430" y="216" text-anchor="middle">أخضر / أحمر + *READY*</text>
+          </g>
+          <!-- right column sensors -->
+          <g>
+            <rect class="bx" x="620" y="30" width="170" height="74" rx="12"/>
+            <text class="lbl" x="705" y="62" text-anchor="middle">Load Cell</text>
+            <text class="sm" x="705" y="82" text-anchor="middle">قياس العزم</text>
+          </g>
+          <g>
+            <rect class="bx" x="620" y="128" width="170" height="74" rx="12"/>
+            <text class="lbl" x="705" y="160" text-anchor="middle">Encoder</text>
+            <text class="sm" x="705" y="180" text-anchor="middle">عدّ اللفات</text>
+          </g>
+          <g>
+            <rect class="bx" x="620" y="226" width="170" height="74" rx="12"/>
+            <text class="lbl" x="705" y="258" text-anchor="middle">Dump Valve</text>
+            <text class="sm" x="705" y="278" text-anchor="middle">إيقاف الربط</text>
+          </g>
+          <!-- tong -->
+          <g>
+            <rect class="bx" x="330" y="290" width="200" height="70" rx="12"/>
+            <text class="lbl" x="430" y="320" text-anchor="middle">Power Tong + Arm</text>
+            <text class="sm" x="430" y="340" text-anchor="middle">طول الذراع يحدد حساب العزم</text>
+          </g>
+          <!-- links -->
+          <path class="ln" d="M230 86 H330"/>
+          <text class="sm" x="280" y="76" text-anchor="middle">Netcom / CT</text>
+          <path class="ln" d="M230 276 H280 V175 H330"/>
+          <text class="sm" x="252" y="255" text-anchor="middle">تغذية</text>
+          <path class="ln" d="M530 150 H620"/>
+          <path class="ln" d="M530 175 H620"/>
+          <path class="ln" d="M530 200 H620"/>
+          <path class="ln" d="M620 263 H560 V330 H530"/>
+          <path class="ln" d="M430 230 V290"/>
+          <text class="sm" x="430" y="266" text-anchor="middle">الذراع</text>
+        </svg>
+        <figcaption>مخطط مبسّط: الحاسوب والحساسات تتصل عبر الوحدة البعيدة، وصندوق التغذية يغذي الحاسوب والوحدة.</figcaption>
+      </figure>
+
+      <h3 class="block-title">2.2 المكوّنات وملاحظاتها</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>المكوّن</th><th>الوظيفة</th><th>ملاحظة ميدانية</th></tr></thead>
+          <tbody>
+            <tr><td>حاسوب Dell LXFR</td><td>تشغيل البرنامج والرسم</td><td>معتمد للبيئات الخطرة Class 1 Div 2</td></tr>
+            <tr><td>صندوق التغذية</td><td>تغذية الحاسوب والـ Remote</td><td>Class 2 Group E/F/G — أبعدْه عن الشمس المباشرة</td></tr>
+            <tr><td>CT3000 Remote</td><td>تجميع الإشارات والأضواء</td><td>يُثبّت على المفتاح؛ 5 مداخل + Petcock</td></tr>
+            <tr><td>Load Cell</td><td>قياس العزم</td><td>نوعان: ضغط/شد — سعات 10K و20K</td></tr>
+            <tr><td>Encoder / Proximity</td><td>عدّ اللفات</td><td>بصري أو تقاربي — انتبه لارتخاء الجلبة</td></tr>
+            <tr><td>Dump Valve</td><td>إيقاف الربط</td><td>يُختبر قبل كل وظيفة</td></tr>
+            <tr><td>الكابلات</td><td>الإشارة والتغذية</td><td>لكل كابل موصل محدد — لا تُبدّلها</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>2.3 مداخل الـ Remote الخمسة</h3>
+          <ol class="numbered">
+            <li><strong>Load Cell</strong> — حساس العزم</li>
+            <li><strong>Dump Valve</strong> — الصمام</li>
+            <li><strong>CT Cable</strong> — الكابل الرئيسي</li>
+            <li><strong>Turns Connector</strong> — عدّاد اللفات</li>
+            <li><strong>Spare Turns</strong> — احتياطي</li>
+          </ol>
+          <p class="muted">+ وصلة هواء نحاسية (Purge Air) وصمام Petcock لتصريف الماء/الهواء من الداخل.</p>
+        </article>
+        <article class="lesson">
+          <h3>2.4 الأضواء والشاشة</h3>
+          <ul class="ticks">
+            <li>عند التشغيل: اختبار ذاتي ثم <strong>*READY*</strong>.</li>
+            <li><strong>أخضر</strong> عند بدء تسجيل الرسم.</li>
+            <li>عند الاكتمال: <strong>أحمر + فتح الصمام</strong> معًا.</li>
+            <li>إذا لم يفتح الصمام ولم يضئ الأحمر → صندوق التغذية أو سلك داخلي.</li>
+            <li>شريحة ROM 7.00.01: فتح استباقي عند 99.5% من عزم الإيقاف.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="block-title">2.5 قواعد التركيب الآمن</h3>
+      <div class="grid grid-2">
+        <div class="callout callout-tip"><strong>افعل</strong><p>ركّب بحيث ترى مشغّل المفتاح على أرضية الحفر، ورتّب الكابلات بلا خطر تعثّر، واختبر الصمام بعد التركيب.</p></div>
+        <div class="callout callout-danger"><strong>لا تفعل</strong><p>لا تمدّ كابل CT قرب خطوط الكهرباء العالية (تشويش)، ولا تعتمد على "التوصيل الظاهري" دون فحص الطرفين.</p></div>
+      </div>
+
+      <h3 class="block-title">2.6 قائمة ما قبل المغادرة</h3>
+      <ul class="checklist">
+        <li>الحاسوب والكابلات في صندوق النقل</li>
+        <li>أوراق المعايرة (Cal Sheets) داخل الصندوق</li>
+        <li>PPE كامل + بطاقات السلامة (TWIC، رخصة، سلامة)</li>
+        <li>حزمة الوظيفة (Job Packet) والاتجاهات</li>
+        <li>فحص المركبة: إطارات، وقود، زيت، مساحات، رافعة، عداد</li>
+        <li>عدد كافٍ من الـ Hand Charts</li>
+      </ul>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 2 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> لماذا يجب إبعاد صندوق التغذية عن أشعة الشمس؟</p>
+          <p class="answer">لمنع ارتفاع حرارة مصادر التغذية (خاصة صيفًا) وما يسببه من أعطال.</p>
+          <p><strong>2.</strong> ما الكابل الذي يربط الحاسوب بالـ Remote؟</p>
+          <p class="answer">كابل CT (بموصل Amphenol) الذي يصل إلى كابل Netcom عبر منفذ Serial.</p>
+          <p><strong>3.</strong> ماذا نفحص بعد التركيب وقبل العمل؟</p>
+          <p class="answer">اختبار وظيفة الصمام، عدّ النبضات/لفة، سرعة RPM، وإعداد VVO1.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ MODULE 3 ============ -->
+    <section id="m3" class="module">
+      <header class="module-head">
+        <div class="module-badge">03</div>
+        <div>
+          <p class="eyebrow">الوحدة الثالثة</p>
+          <h2>البرمجيات وإدخال القيم</h2>
+          <p>من الإقلاع حتى شاشة البدء — خطوة بخطوة.</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m3">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>3.1 الإقلاع</h3>
+          <ol class="numbered">
+            <li>شغّل الحاسوب ثم انقر مزدوجًا على أيقونة <strong>Active Torque Windows Program</strong>.</li>
+            <li>⚠️ لا تنقر على شريط المهام السفلي — هذا يجمّد البرنامج.</li>
+            <li>إذا تجمّد: انقر الشريط العلوي حتى يعود أزرق، ثم انقر أيقونة البرنامج في شريط المهام.</li>
+          </ol>
+        </article>
+        <article class="lesson">
+          <h3>3.2 اختيار الوظيفة</h3>
+          <p>النظام يحتوي <strong>100 مجلد وظيفة</strong>. المجلد الفارغ يظهر بعبارة <em>"This job is empty"</em>.</p>
+          <ul class="ticks">
+            <li>اختر المجلد → يتحول أخضر → Enter أو نقر مزدوج.</li>
+            <li>الخيارات: Set Values Now، Job Menu، Backup/Erase، Reports، Calibration، Exit.</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 class="block-title">3.3 خيارات الوظيفة (Job Options)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الخيار</th><th>الافتراضي</th><th>المعنى</th></tr></thead>
+          <tbody>
+            <tr><td>Post Test Print Graphs</td><td>No</td><td>طباعة الرسوم أثناء الوظيفة</td></tr>
+            <tr><td>Test Alerts Active</td><td>No</td><td>تنبيهات عند تجاوز الحدود</td></tr>
+            <tr><td>Shouldering Active</td><td>Medium</td><td>تحديد الكتف تلقائيًا</td></tr>
+            <tr><td>Delta Turns Criteria</td><td>No</td><td>تفعيل حدي Low/High Delta Turns</td></tr>
+            <tr><td>Automatic Start</td><td>No</td><td>تأخير التسجيل حتى ¼ Dump أو 1/8 لفة</td></tr>
+            <tr><td>Test Tally Entry</td><td>No</td><td>إدخال العدد بعد كل اختبار</td></tr>
+            <tr><td>Auto Loop + Delay</td><td>No</td><td>بدء الاختبار التالي تلقائيًا بعد فترة</td></tr>
+            <tr><td>Dump Valve Open Time</td><td>8 ث</td><td>مدة فتح الصمام (1–8 ث)</td></tr>
+            <tr><td>Display Test/Hour</td><td>No</td><td>عرض متوسط الاختبارات/ساعة</td></tr>
+            <tr><td>Auto Graph Expansion</td><td>Yes</td><td>توسيع الرسم تلقائيًا (حتى 32 لفة / 180 ث)</td></tr>
+            <tr><td>Use Metric Units</td><td>No</td><td>وحدات مترية</td></tr>
+            <tr><td>Dual String</td><td>No</td><td>سلسلتان في الوقت نفسه</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title">3.4 نوع البرنامج</h3>
+      <div class="grid grid-3 compact">
+        <div class="chip-card"><span>📈</span><div><strong>Torque Turn</strong><p>العزم × اللفات.</p></div></div>
+        <div class="chip-card"><span>⏱</span><div><strong>Torque Time</strong><p>العزم × الزمن.</p></div></div>
+        <div class="chip-card"><span>📊</span><div><strong>Torque Turn/Time</strong><p>الاثنان معًا.</p></div></div>
+      </div>
+
+      <h3 class="block-title">3.5 سلّم قيم العزم</h3>
+      <figure class="diagram narrow">
+        <svg viewBox="0 0 620 300" role="img" aria-label="ترتيب قيم العزم">
+          <style>
+            .bar{fill:var(--teal);opacity:.92}
+            .bar.alt{fill:var(--amber)}
+            .bar.red{fill:var(--red);opacity:.85}
+            .t{fill:#fff;font:700 14px Tajawal,sans-serif}
+            .cap{fill:var(--diagram-muted);font:500 12px Tajawal,sans-serif}
+          </style>
+          <rect class="bar red" x="60" y="18" width="500" height="34" rx="8"/>
+          <text class="t" x="310" y="40" text-anchor="middle">Window — هامش أمان أعلى</text>
+          <rect class="bar red" x="60" y="66" width="430" height="34" rx="8"/>
+          <text class="t" x="275" y="88" text-anchor="middle">Maximum — لا يُتجاوز</text>
+          <rect class="bar" x="60" y="114" width="330" height="34" rx="8"/>
+          <text class="t" x="225" y="136" text-anchor="middle">Optimum — الهدف المثالي</text>
+          <rect class="bar alt" x="60" y="162" width="240" height="34" rx="8"/>
+          <text class="t" x="180" y="184" text-anchor="middle">Dump — إيقاف الربط</text>
+          <rect class="bar" x="60" y="210" width="140" height="34" rx="8" opacity=".55"/>
+          <text class="t" x="130" y="232" text-anchor="middle">Minimum</text>
+          <rect class="bar" x="60" y="258" width="70" height="24" rx="6" opacity=".35"/>
+          <text class="cap" x="145" y="275">Reference — بداية الرسم</text>
+        </svg>
+        <figcaption>القاعدة: Window &gt; Maximum &gt; Optimum ≥ Dump &gt; Minimum &gt; Reference.</figcaption>
+      </figure>
+
+      <h3 class="block-title">3.6 قيم اللفات حسب نوع الوصلة</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>نوع الوصلة</th><th>Max Turns تقريبي</th><th>ملاحظة</th></tr></thead>
+          <tbody>
+            <tr><td>Premium (VAM ACE / VAM TOP / TC-II / K-Bear)</td><td>~3 لفات</td><td>أظهر 3 لفات لتوضيح الكتف</td></tr>
+            <tr><td>8RD و Buttress</td><td>~10 لفات</td><td>Min Turns = 1 لكشف التصالب</td></tr>
+            <tr><td>PH-6 / CS Hydril</td><td>~5 لفات</td><td>لا حاجة لتحديد الكتف</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>3.7 عدّ النبضات لكل لفة</h3>
+          <p>إذا عرفت القيمة أدخلها في <strong>Top Gear Counts</strong>. وإذا لم تعرفها أدخل <strong>1</strong> فيفتح البرنامج اختبارًا: اجعل الكامة مشدودة، ثم أدر <strong>لفة واحدة كاملة</strong> واحسب.</p>
+        </article>
+        <article class="lesson">
+          <h3>3.8 ذراع الحمل وخلية الحمل</h3>
+          <ul class="ticks">
+            <li><strong>Arm Length</strong>: من مركز الفكين إلى نهاية حلقة الحمل.</li>
+            <li><strong>Cell Sensitivity</strong>: قيمة المعايرة على الخلية.</li>
+            <li><strong>Cell Capacity</strong>: السعة (10K/20K عادةً).</li>
+            <li><strong>Alarm Trip</strong>: افتراضي 200 ft-lbs قبل التسجيل.</li>
+          </ul>
+          <p class="muted">لتصفير إشارة الخلية: <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Z</kbd> (وفي بعض النسخ <kbd>Alt</kbd>+<kbd>Z</kbd>).</p>
+        </article>
+      </div>
+
+      <h3 class="block-title">3.9 شاشة البدء</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الزر</th><th>الوظيفة</th></tr></thead>
+          <tbody>
+            <tr><td>Start a Makeup</td><td>بدء تسجيل الربط (أزرق)</td></tr>
+            <tr><td>Back Ground Torque Monitor</td><td>أخضر مفعّل / أحمر متوقف</td></tr>
+            <tr><td>Recall a Graph</td><td>استرجاع رسم سابق</td></tr>
+            <tr><td>Incremental Run Number</td><td>تغيير رقم التشغيل التالي</td></tr>
+            <tr><td>Break Out Mode</td><td>تسجيل فك الوصلة</td></tr>
+            <tr><td>Main Menu</td><td>العودة للقائمة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title">3.10 مفاتيح الاختصار</h3>
+      <div class="hotkeys">
+        <span><kbd>Ctrl</kbd>+<kbd>T</kbd> قيم العزم</span>
+        <span><kbd>Ctrl</kbd>+<kbd>S</kbd> حساسية الكتف</span>
+        <span><kbd>Ctrl</kbd>+<kbd>O</kbd> خيارات الوظيفة</span>
+        <span><kbd>Ctrl</kbd>+<kbd>P</kbd> فحص منافذ COM</span>
+        <span><kbd>Ctrl</kbd>+<kbd>X</kbd> حذف آخر اختبار</span>
+        <span><kbd>Ctrl</kbd>+<kbd>U</kbd> الأدوات</span>
+        <span><kbd>Z</kbd> تصفير العزم</span>
+        <span><kbd>R</kbd> تصفير اللفات</span>
+        <span><kbd>R</kbd>/<kbd>F6</kbd> تحرير الصمام</span>
+        <span><kbd>Esc</kbd> رجوع</span>
+      </div>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 3 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> ما الفرق بين Window وMaximum؟</p>
+          <p class="answer">Window أعلى من Maximum ويوفّر هامشًا إن تجاوز أحدهم Maximum.</p>
+          <p><strong>2.</strong> لماذا Min Turns = 1 في 8RD؟</p>
+          <p class="answer">لكشف الربط المتصالب: إذا بلغ العزم الحد الأدنى قبل إتمام لفة → مرفوضة.</p>
+          <p><strong>3.</strong> ماذا تفعل عند ظهور Alarm Trip قبل البدء؟</p>
+          <p class="answer">أوقف العمل وافحص الخلية والكابل (ضغط/رطوبة/المفتاح على الأنبوب)، ثم صفّر الإشارة.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ MODULE 4 ============ -->
+    <section id="m4" class="module">
+      <header class="module-head">
+        <div class="module-badge">04</div>
+        <div>
+          <p class="eyebrow">الوحدة الرابعة</p>
+          <h2>قراءة الرسوم والحكم</h2>
+          <p>أهم مهارة ميدانية: قبول الوصلة أو رفضها.</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m4">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>4.1 كيف يحكم النظام؟</h3>
+          <p>بعد كل ربط يظهر <strong>سهم المؤشر</strong>:</p>
+          <ul class="dot-list">
+            <li><span class="dot dot-white"></span> <strong>أبيض</strong> = الكتف داخل الصندوق وDelta Turns ضمن الحدود → مقبول.</li>
+            <li><span class="dot dot-red"></span> <strong>أحمر</strong> = أحد الشرطين فشل → تحقّق وأعد التقييم.</li>
+          </ul>
+          <p class="muted">أسباب الأحمر: Delta خارج الحدين، أو الكتف خارج High/Low Shoulder، أو اختيار خاطئ للكتف (صحّحه بالأسهم ↑↓).</p>
+        </article>
+        <article class="lesson">
+          <h3>4.2 تسلسل القرار</h3>
+          <ol class="numbered">
+            <li>انظر للسهم: أبيض أم أحمر؟</li>
+            <li>إذا أحمر → Pick Shoulder وأعد التحديد.</li>
+            <li>قارن Delta Turns بالحدين.</li>
+            <li>تحقق من الكتف بين Low/High.</li>
+            <li>اختر التعليق المناسب.</li>
+            <li>Save / Delete / Reject.</li>
+            <li>سجّل في الـ Hand Chart.</li>
+          </ol>
+        </article>
+      </div>
+
+      <h3 class="block-title">4.3 تشريح الرسم السليم</h3>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 330" role="img" aria-label="تشريح منحنى العزم واللفات">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10z" fill="var(--amber)"/>
+            </marker>
+          </defs>
+          <g stroke="var(--diagram-grid)" stroke-width="1">
+            <path d="M70 40 V270 H700" fill="none" stroke="var(--diagram-line)" stroke-width="1.6"/>
+            <path d="M70 220 H700 M70 170 H700 M70 120 H700 M70 70 H700" opacity=".35"/>
+          </g>
+          <path d="M80 262 L300 250 L420 236 L470 190 L520 120 L560 78 L590 62" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="470" cy="190" r="5.5" fill="var(--amber)"/>
+          <line x1="470" y1="190" x2="470" y2="270" stroke="var(--amber)" stroke-dasharray="4 4"/>
+          <line x1="470" y1="190" x2="590" y2="190" stroke="var(--amber)" stroke-dasharray="4 4" opacity=".55"/>
+          <text x="470" y="292" text-anchor="middle" fill="var(--diagram-text)" font-size="13" font-weight="700">Shoulder</text>
+          <text x="532" y="212" text-anchor="middle" fill="var(--amber)" font-size="12" font-weight="700">Delta Turns</text>
+          <text x="640" y="52" fill="var(--diagram-muted)" font-size="12">Dump / Optimum</text>
+          <text x="115" y="250" fill="var(--diagram-muted)" font-size="12">Reference</text>
+          <text x="385" y="315" text-anchor="middle" fill="var(--diagram-muted)" font-size="13">اللفات</text>
+          <text x="30" y="160" transform="rotate(-90 30 160)" text-anchor="middle" fill="var(--diagram-muted)" font-size="13">العزم</text>
+          <text x="395" y="228" fill="var(--diagram-muted)" font-size="12">خط اقتراب</text>
+          <text x="480" y="150" fill="var(--diagram-muted)" font-size="12">صعود حاد</text>
+        </svg>
+        <figcaption>الرسم السليم: اقتراب مستقيم، ركبة واضحة، صعود حاد بلا تقلبات، ثم توقف عند الحد.</figcaption>
+      </figure>
+
+      <h3 class="block-title">4.4 قائمة التعليقات</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>التعليق</th><th>المعنى</th><th>يقدّم العدّاد؟</th></tr></thead>
+          <tbody>
+            <tr><td>Connection OK</td><td>مطابق لكل المعايير</td><td>نعم</td></tr>
+            <tr><td>Elevator Hit Pipe</td><td>ارتفاع مفاجئ بسبب الرفّاعات</td><td>نعم</td></tr>
+            <tr><td>Backups Slipped</td><td>انزلاق الـ Backup</td><td>نعم</td></tr>
+            <tr><td>Position Reached</td><td>تحقق علامة الموضع</td><td>نعم</td></tr>
+            <tr><td>OK by Pipe Rep.</td><td>موافقة ممثل الأنابيب + توقيعه</td><td>نعم</td></tr>
+            <tr><td>Rejected Makeup</td><td>مرفوض — يجب الفك</td><td>لا</td></tr>
+            <tr><td>Remake OK</td><td>أُعيد الربط ونجح</td><td>نعم</td></tr>
+            <tr><td>Accessory Item</td><td>قطعة ملحقة — لا تُحسب</td><td>لا</td></tr>
+            <tr><td>Will Back Out &amp; Inspect</td><td>فك وفحص</td><td>لا</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title">4.5 معرض الرسوم: جيد مقابل سيئ</h3>
+      <p class="muted">الرسوم تخطيطية لأغراض التعليم، والمحاور نسبية — الهدف هو شكل المنحنى لا القيمة الرقمية.</p>
+      <div class="graph-grid" id="graphGallery"></div>
+
+      <h3 class="block-title">4.6 عائلات الوصلات</h3>
+      <div class="accordion">
+        <details open>
+          <summary>8 Round &amp; Buttress</summary>
+          <div>
+            <p>وصلة تداخل خيطي طوال الربط. الأنواع: EUE، NU، LTC، STC. وجود حلقة إحكام داخل الكولار يُشار إليه بـ ABC (Atlas Bradford Coupling).</p>
+            <ul class="bullets">
+              <li>Reference ≈ 10% من Optimum، وMax Turns ≈ 10.</li>
+              <li>حلقات التفلون تخفّض العزم بنسبة 70%.</li>
+              <li>الطلاء يؤثر: Zinc (عزم أعلى) / Tin (أقل) / Phosphate.</li>
+              <li>فك الوصلة يحتاج عزمًا أكبر بـ 25–50%.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Exxon Position Makeup</summary>
+          <div>
+            <p>علامات موضع على الأنبوب: <strong>D1</strong> (أدنى) و<strong>D2</strong> (أعلى)، وعزمان T-Min وT-Max.</p>
+            <ul class="bullets">
+              <li>مقبول: T-Min + علامة صفراء/بيضاء.</li>
+              <li>مقبول بشرط: حتى ½ لفة داخل الأحمر مع عزم بين T-Min وT-Max.</li>
+              <li>مرفوض: T-Max قبل الأصفر، أو أكثر من ½ لفة داخل الأحمر دون T-Min.</li>
+              <li>المعجون: BOL 2000 (8RD) وLiquid O-Ring 304 (Buttress).</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Hydril</summary>
+          <div>
+            <ul class="bullets">
+              <li><strong>Wedge</strong> (503/521/511/533 و563): تداخلية بشكل ذيل الحمامة؛ دهن خفيف على الـ Box فقط.</li>
+              <li><strong>SLX / Mac 1 / Mac 2</strong>: حدّد الكتف، ولا تدع الرفّاعات تلمس لحظة الكتف.</li>
+              <li><strong>PH-6 / PH-4 / CS</strong>: لا حاجة لتحديد الكتف؛ أغلق الرفّاعة قبل البدء.</li>
+            </ul>
+          </div>
+        </details>
+        <details>
+          <summary>Benoit BTS-6 / BTS-8</summary>
+          <div>
+            <p>BTS-8 شبيهة CS Hydril، وBTS-6 شبيهة PH-6. الشرط: <strong>ألا تتجاوز 5 RPM</strong>. تحديد الكتف غير ضروري (قد تطلبه شركات فحص خارجية).</p>
+          </div>
+        </details>
+        <details>
+          <summary>VAM Ace / VAM Top</summary>
+          <div>
+            <p>وصلة معدن-لمعدن (Flank Seal). القيم المرجعية:</p>
+            <ul class="bullets">
+              <li>Low Shoulder = 5% من Optimum.</li>
+              <li>High Shoulder = 70% من Optimum.</li>
+              <li>Reference = 2.5% من Optimum.</li>
+              <li>3 لفات على الرسم لتوضيح الكتف.</li>
+              <li>Delta Turns: BP .025–.100 | Exxon .03–.09.</li>
+            </ul>
+            <p><strong>عيوبها:</strong> Yielding (خضوع)، Dope Squeeze (كتف تحت انخفاض)، Shoulder High، Shoulder Low — كلها تُرفض وتُفك.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Kawasaki K-Fox / K-Bear</summary>
+          <div>
+            <ul class="bullets">
+              <li><strong>K-Fox</strong>: قد يظهر Pre-engagement في أول ربط فقط؛ خارج الصندوق أو خضوع → رفض.</li>
+              <li><strong>K-Bear</strong>: لا Pre-engagement؛ معجون API 72733؛ شد مبدئي بـ Strap Wrench؛ أقل من 6 RPM وتُنخفض إلى 3 قبل الكتف.</li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <div class="callout callout-danger">
+        <strong>القاعدة الذهبية</strong>
+        <p>عند الشك: <strong>افك الوصلة وافحصها</strong>. فكّ وصلة مشكوك فيها أفضل من إنزالها في البئر. المشغّل صاحب القرار في تحديد الكتف، وعند الخلاف يُصعَّد الأمر إلى Company Man.</p>
+      </div>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 4 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> ماذا يعني السهم الأبيض؟</p>
+          <p class="answer">الكتف داخل الصندوق وDelta Turns ضمن الحدود → الوصلة مقبولة.</p>
+          <p><strong>2.</strong> كتف VAM Top تحت انخفاض — ما العيب والقرار؟</p>
+          <p class="answer">Dope Squeeze — رفض وفك الوصلة.</p>
+          <p><strong>3.</strong> متى تستخدم Accessory Item؟</p>
+          <p class="answer">لقطعة ملحقة (Pup Joint، Nipple...) لا تُحسب في عدّاد الأنابيب.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ MODULE 5 ============ -->
+    <section id="m5" class="module">
+      <header class="module-head">
+        <div class="module-badge">05</div>
+        <div>
+          <p class="eyebrow">الوحدة الخامسة</p>
+          <h2>التقارير الأربعة</h2>
+          <p>المنتج النهائي الذي يسلّمه المشغّل للعميل.</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m5">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <div class="grid grid-4 compact">
+        <div class="chip-card"><span>🗂</span><div><strong>Post Job</strong><p>بيانات الوظيفة والأنابيب.</p></div></div>
+        <div class="chip-card"><span>📋</span><div><strong>Summary</strong><p>جدول ملخّص لكل الوصلات.</p></div></div>
+        <div class="chip-card"><span>📈</span><div><strong>Graphic</strong><p>صور الرسوم كملف PDF.</p></div></div>
+        <div class="chip-card"><span>📊</span><div><strong>Statistical</strong><p>توزيع تكرارى + متوسط وانحراف.</p></div></div>
+      </div>
+
+      <div class="steps-report">
+        <div class="step-report"><b>1</b><span>Reports Menu</span></div>
+        <div class="step-report"><b>2</b><span>اختر التقرير</span></div>
+        <div class="step-report"><b>3</b><span>حدّد الوصلات</span></div>
+        <div class="step-report"><b>4</b><span>أدخل الترويسة</span></div>
+        <div class="step-report"><b>5</b><span>Save إلى USB</span></div>
+      </div>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>5.1 Post Job Report</h3>
+          <ol class="numbered">
+            <li>اسم الشركة + رقم الوظيفة.</li>
+            <li>تاريخ الوظيفة.</li>
+            <li>Author (اسم شركتك).</li>
+            <li>ثلاث صفحات معلومات أنبوب (الحجم/الوزن/الدرجة/الوصلة).</li>
+            <li>Save → USB → تحقق من الاسم.</li>
+          </ol>
+          <p class="muted">إذا كان لديك نوع وصلة واحد: Enter مرتين لتخطي الصفحات الإضافية.</p>
+        </article>
+        <article class="lesson">
+          <h3>5.2 Summary Report</h3>
+          <ol class="numbered">
+            <li>اختر أول وصلة (خضراء) → Enter.</li>
+            <li>💡 <strong>F1</strong> = كل الاختبارات.</li>
+            <li>اختر آخر وصلة → Print.</li>
+            <li>أدخل الترويسة → Save → USB.</li>
+            <li>راجع الجدول ثم X.</li>
+          </ol>
+        </article>
+      </div>
+
+      <div class="two-col">
+        <article class="lesson">
+          <h3>5.3 Graphic Report</h3>
+          <ol class="numbered">
+            <li>اختر أول وآخر وصلة → Print (PDF).</li>
+            <li>أدخل الترويسة → Save → USB.</li>
+            <li>تنقّل بين الرسوم بالأسهم ↑↓.</li>
+            <li>يمكن طباعة رسم أو رسمين في الصفحة.</li>
+          </ol>
+        </article>
+        <article class="lesson">
+          <h3>5.4 Statistical Report</h3>
+          <ol class="numbered">
+            <li>Statistics Report → الترويسة (شركة/أنبوب).</li>
+            <li>أول وآخر وصلة → Create/Edit Summary File.</li>
+            <li>Review Graphs: No | Eliminate: No.</li>
+            <li>اطبع الجدول الإحصائي.</li>
+            <li>Graphic Display Options لاختيار الرسوم.</li>
+          </ol>
+        </article>
+      </div>
+
+      <h3 class="block-title">5.5 رسوم التوزيع التكراري</h3>
+      <div class="grid grid-4 compact">
+        <div class="chip-card"><span>📊</span><div><strong>Shoulder Torque</strong><p>توزيع عزم الكتف (أعمدة).</p></div></div>
+        <div class="chip-card"><span>⚬</span><div><strong>Shoulder Point</strong><p>نقاط الكتف كبيانات.</p></div></div>
+        <div class="chip-card"><span>📉</span><div><strong>Delta Torque</strong><p>توزيع Delta Torque.</p></div></div>
+        <div class="chip-card"><span>🔄</span><div><strong>Delta Turns</strong><p>توزيع Delta Turns.</p></div></div>
+      </div>
+      <p class="muted">كل رسم يُظهر المتوسط (Mean) والانحراف المعياري (Standard Deviation).</p>
+
+      <div class="callout callout-tip">
+        <strong>كيف تقرأ الإحصاء؟</strong>
+        <p>متوسط قريب من Optimum = جودة ثابتة. انحراف معياري كبير = تفاوت في الأداء (معايرة أو مهارة أو معجون). قيم شاذة = وصلات تحتاج مراجعة.</p>
+      </div>
+
+      <h3 class="block-title">5.6 أدوات مساعدة</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>الأداة</th><th>الوظيفة</th></tr></thead>
+          <tbody>
+            <tr><td>Default Printer</td><td>تفعيل/تعطيل الطابعة</td></tr>
+            <tr><td>Change Test Comments</td><td>تعديل تعليق على رسم محفوظ</td></tr>
+            <tr><td>Change Active Job's Title</td><td>تعديل عنوان الوظيفة</td></tr>
+            <tr><td>Change Report Company Name</td><td>تعديل اسم الشركة في التقارير</td></tr>
+            <tr><td>Recall Graphs</td><td>استرجاع رسوم سابقة</td></tr>
+            <tr><td>Delete Last Test</td><td>حذف آخر اختبار</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 5 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> أي زر يختار كل الوصلات في Summary؟</p>
+          <p class="answer">F1.</p>
+          <p><strong>2.</strong> ما الفرق بين Graphic وStatistical؟</p>
+          <p class="answer">Graphic يعرض صور المنحنيات كـ PDF؛ Statistical يعرض توزيعات تكرارية ومتوسطًا وانحرافًا معياريًا.</p>
+          <p><strong>3.</strong> ماذا يعني انحراف معياري كبير في Delta Turns؟</p>
+          <p class="answer">تفاوتًا في جودة الربط بين الوصلات — يستدعي مراجعة المعايرة أو الإجراء أو المعجون.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ MODULE 6 ============ -->
+    <section id="m6" class="module">
+      <header class="module-head">
+        <div class="module-badge">06</div>
+        <div>
+          <p class="eyebrow">الوحدة السادسة</p>
+          <h2>استكشاف الأعطال والمسؤوليات</h2>
+          <p>ماذا تفعل عندما يتوقف كل شيء؟ ومن المسؤول عن ماذا؟</p>
+        </div>
+        <label class="done-toggle">
+          <input type="checkbox" class="done" data-module="m6">
+          <span>أكملت الوحدة</span>
+        </label>
+      </header>
+
+      <h3>6.1 أدلة الأعطال</h3>
+      <div class="accordion">
+        <details open>
+          <summary>Load Cell — قراءة غير منطقية</summary>
+          <div>
+            <ol class="numbered">
+              <li>الكابل الصحيح؟ Compression أم Tension.</li>
+              <li>تحقق من Sensitivity في البرنامج.</li>
+              <li>كابل تالف/زيت/ماء → Contact Cleaner أو استبدال.</li>
+              <li>افحص وصلة Flange في الـ Remote.</li>
+              <li>المصادر الأخرى: Remote، صندوق التغذية، كابل CT.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>Encoder — لا عدّادات</summary>
+          <div>
+            <ol class="numbered">
+              <li>تأكد أنك لست في وضع Torque Time.</li>
+              <li>افحص الكابل (تلف/ماء).</li>
+              <li>اختبر المشفّر يدويًا من البرنامج.</li>
+              <li>تحقق من ارتخاء الجلبة المسننة.</li>
+              <li>ثم: Remote، صندوق التغذية، كابل CT.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>Proximity Switch — لا عدّادات</summary>
+          <div>
+            <p>نفس خطوات المشفّر + افحص نهاية المغناطيس ألا تكون مكسورة.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Dump Valve — لا يفتح</summary>
+          <div>
+            <ol class="numbered">
+              <li>أدخل دبوسًا في الثقب الصغير بساق VVO1 لتحريكه يدويًا.</li>
+              <li>إذا لم يفتح → صمام احتياطي.</li>
+              <li>افحص الكابل (قطع/تلف) واستبدله ثم اختبر.</li>
+              <li>اضبط الأحمر: إن لم يضئ مع الصمام → استبدل صندوق التغذية.</li>
+              <li>إن استمر → استبدل الـ Remote بوحدة احتياطية.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>Com Port Error</summary>
+          <div>
+            <ol class="numbered">
+              <li>افصل كابل CT وأعد توصيله.</li>
+              <li>افحص كابل CT وتأكد من إحكام الطرفين.</li>
+              <li>افحص كابل Serial وأطرافه في الحاسوب.</li>
+              <li>استبدل Netcom ← Remote ← صندوق التغذية ← الحاسوب.</li>
+            </ol>
+          </div>
+        </details>
+        <details>
+          <summary>تجمّد البرنامج بسبب شريط المهام</summary>
+          <div>
+            <ol class="numbered">
+              <li>انظر للشريط العلوي: رمادي = البرنامج مجمّد.</li>
+              <li>انقر الشريط العلوي حتى يصبح أزرق.</li>
+              <li>انقر مزدوجًا أيقونة CT3000 في شريط المهام.</li>
+              <li>أبعد الفأرة عن شريطي المهام دائمًا.</li>
+            </ol>
+          </div>
+        </details>
+      </div>
+
+      <h3 class="block-title">6.2 جدول تشخيص سريع</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>العَرَض</th><th>أول سبب تفحصه</th></tr></thead>
+          <tbody>
+            <tr><td>لا عزم إطلاقًا</td><td>نوع الخلية/الكابل + Sensitivity</td></tr>
+            <tr><td>عزم يطفو قبل البدء</td><td>كابل مضغوط/رطوبة → تصفير</td></tr>
+            <tr><td>لا لفات</td><td>وضع Torque Time + الكابل + الجلبة</td></tr>
+            <tr><td>الصمام لا يفتح</td><td>الثقب اليدوي → الكابل → الأحمر → التغذية → Remote</td></tr>
+            <tr><td>Com Port Error</td><td>أعد توصيل CT → الكابلات → Remote</td></tr>
+            <tr><td>البرنامج متجمد</td><td>الشريط العلوي الرمادي → انقر ثم الأيقونة</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="block-title">6.3 مسؤوليات المشغّل</h3>
+      <ol class="timeline vertical">
+        <li><span>قبل</span><div><strong>التجهيز</strong><p>PPE، الهويات (TWIC/رخصة/سلامة)، حزمة الوظيفة، فحص المركبة، الحاسوب وCal Sheets.</p></div></li>
+        <li><span>وصول</span><div><strong>الموقع</strong><p>تسجيل في السجل، إبلاغ Company Man، التحقق من المعلومات.</p></div></li>
+        <li><span>رفّ</span><div><strong>الأنابيب</strong><p>فحص الدهن ونوع المعجون، المفاتيح وطول الذراع، مكان التركيب والكهرباء، تأكيد القيم مع ممثل الأنابيب.</p></div></li>
+        <li><span>تركيب</span><div><strong>Rig Up</strong><p>Hand Chart + JSA، رؤية مشغّل المفتاح، بلا تعثّر، بعيدًا عن خطوط الكهرباء.</p></div></li>
+        <li><span>اختبار</span><div><strong>التحقق</strong><p>وظيفة الصمام، Counts per Turn، RPM، إعداد VVO1.</p></div></li>
+        <li><span>تشغيل</span><div><strong>أثناء العمل</strong><p>سجل دقيق، Pipe Tally، تحديد الكتف، توثيق التوقفات، تبرير كل رفض.</p></div></li>
+        <li><span>بعد</span><div><strong>الإغلاق</strong><p>إذن Rig Down، تفقّد الأرضية، التذكرة، استبيان العميل، تسليم الأوراق.</p></div></li>
+      </ol>
+
+      <div class="callout callout-warn">
+        <strong>مسؤوليتك الشخصية</strong>
+        <p>تحديد الكتف مسؤوليتك، لا مسؤولية الحاسوب. صحّح الاختيار عند الخطأ، ووثّق سبب كل قرار. عند الخلاف مع ممثل الأنابيب، القرار النهائي للشركة — لكن توصيتك المهنية يجب أن تكون مسموعة وموثقة.</p>
+      </div>
+
+      <details class="exercise">
+        <summary>تمرين الوحدة 6 <span>3 أسئلة</span></summary>
+        <div class="exercise-body">
+          <p><strong>1.</strong> أول خطوة عند Com Port Error؟</p>
+          <p class="answer">افصل كابل CT وأعد توصيله، ثم افحص الكابل والطرفين.</p>
+          <p><strong>2.</strong> الصمام لا يفتح والضوء الأحمر لا يضئ — ما الاحتمال الأقوى؟</p>
+          <p class="answer">صندوق التغذية أو سلك داخلي في الـ Remote → استبدل الصندوق ثم الـ Remote.</p>
+          <p><strong>3.</strong> ماذا تفعل إذا اختلفت مع ممثل الأنابيب حول الكتف؟</p>
+          <p class="answer">وثّق رأيك وارفع الأمر إلى Company Man؛ لا تمرّر وصلة مشكوكًا فيها.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ APPENDIX ============ -->
+    <section id="appendix" class="module appendix">
+      <header class="module-head">
+        <div class="module-badge">📎</div>
+        <div>
+          <p class="eyebrow">مرجع سريع</p>
+          <h2>الملحق المرجعي</h2>
+          <p>جداول ومفاتيح تعود إليها أثناء العمل.</p>
+        </div>
+      </header>
+
+      <h3>أ) فهرس الدليل الأصلي</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>القسم</th><th>الموضوع</th><th>الصفحات</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>عتاد CT3000</td><td>5–35</td></tr>
+            <tr><td>2</td><td>البرمجيات</td><td>37–107</td></tr>
+            <tr><td>3</td><td>الجداول</td><td>109–113</td></tr>
+            <tr><td>4</td><td>الأسلاك</td><td>114–122</td></tr>
+            <tr><td>5</td><td>استكشاف الأعطال</td><td>123–128</td></tr>
+            <tr><td>6</td><td>الوصلات</td><td>129–152</td></tr>
+            <tr><td>7</td><td>التعريفات</td><td>153–157</td></tr>
+            <tr><td>8</td><td>النماذج</td><td>158–172</td></tr>
+            <tr><td>9</td><td>مسؤوليات المشغّل</td><td>173–174</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>ب) قيم مرجعية سريعة</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>البند</th><th>القيمة</th></tr></thead>
+              <tbody>
+                <tr><td>Dump Valve Open Time</td><td>8 ثوانٍ (1–8)</td></tr>
+                <tr><td>Alarm Trip</td><td>200 ft-lbs</td></tr>
+                <tr><td>ROM Anticipation Dump</td><td>99.5% من عزم الإيقاف</td></tr>
+                <tr><td>Reference (8RD/Buttress)</td><td>10% من Optimum</td></tr>
+                <tr><td>Reference (VAM)</td><td>2.5% من Optimum</td></tr>
+                <tr><td>Low/High Shoulder (VAM)</td><td>5% / 70% من Optimum</td></tr>
+                <tr><td>Delta Turns (BP / VAM Top)</td><td>.025 – .100</td></tr>
+                <tr><td>Delta Turns (Exxon / VAM Ace)</td><td>.03 – .09</td></tr>
+                <tr><td>Max Turns (8RD/Buttress)</td><td>10</td></tr>
+                <tr><td>Max Turns (Premium)</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>ج) أرقام مفاتيح سريعة</h3>
+          <div class="hotkeys vertical">
+            <span><kbd>Ctrl</kbd>+<kbd>T</kbd> قيم العزم</span>
+            <span><kbd>Ctrl</kbd>+<kbd>S</kbd> حساسية الكتف</span>
+            <span><kbd>Ctrl</kbd>+<kbd>O</kbd> خيارات الوظيفة</span>
+            <span><kbd>Ctrl</kbd>+<kbd>P</kbd> منافذ COM</span>
+            <span><kbd>Ctrl</kbd>+<kbd>X</kbd> حذف آخر اختبار</span>
+            <span><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Z</kbd> تصفير الخلية</span>
+            <span><kbd>Z</kbd> تصفير العزم</span>
+            <span><kbd>R</kbd> تصفير اللفات</span>
+            <span><kbd>Esc</kbd> رجوع</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GLOSSARY ============ -->
+    <section id="glossary" class="module">
+      <header class="module-head">
+        <div class="module-badge">🔤</div>
+        <div>
+          <p class="eyebrow">مرجع</p>
+          <h2>مسرد المصطلحات</h2>
+          <p>ابحث عن أي مصطلح بالعربية أو الإنجليزية.</p>
+        </div>
+      </header>
+      <div class="glossary-tools">
+        <input type="search" id="glossarySearch" placeholder="ابحث: Shoulder، عزم، Delta…" aria-label="بحث في المصطلحات">
+        <span id="glossaryCount" class="muted"></span>
+      </div>
+      <dl class="glossary" id="glossaryList"></dl>
+    </section>
+
+    <!-- ============ QUIZ ============ -->
+    <section id="quiz" class="module quiz-section">
+      <header class="module-head">
+        <div class="module-badge">🎓</div>
+        <div>
+          <p class="eyebrow">التقييم</p>
+          <h2>الاختبار النهائي</h2>
+          <p>12 سؤالًا — 8 أو أكثر تعني أنك جاهز للميدان.</p>
+        </div>
+      </header>
+      <div class="quiz-shell">
+        <div class="quiz-top">
+          <div class="quiz-progress"><i id="quizBar"></i></div>
+          <span id="quizStatus">0 / 12</span>
+        </div>
+        <form id="quizForm" novalidate></form>
+        <div class="quiz-actions">
+          <button type="button" class="btn btn-primary" id="submitQuiz">صحّح إجاباتي</button>
+          <button type="button" class="btn btn-ghost" id="retryQuiz">إعادة</button>
+        </div>
+        <div id="quizResult" class="quiz-result" hidden></div>
+      </div>
+    </section>
+
+    <!-- ============ FINISH ============ -->
+    <section id="finish" class="module finish">
+      <header class="module-head">
+        <div class="module-badge">🏁</div>
+        <div>
+          <p class="eyebrow">الخاتمة</p>
+          <h2>ماذا بعد؟</h2>
+          <p>من المعرفة إلى الممارسة الآمنة.</p>
+        </div>
+      </header>
+      <div class="grid grid-3">
+        <article class="card"><div class="card-icon">🧠</div><h3>ثبّت المعرفة</h3><p>أعد الوحدة 4 مرتين، ثم اشرح رسمًا لشخص آخر — الشرح يكشف الفجوات.</p></article>
+        <article class="card"><div class="card-icon">📝</div><h3>تدرّب على السيناريوهات</h3><p>خذ 10 رسوم من وظائف سابقة وحكم عليها: قبول/رفض + السبب + التعليق.</p></article>
+        <article class="card"><div class="card-icon">🤝</div><h3>تدرّب تحت إشراف</h3><p>لا تعمل منفردًا قبل التدريب الرسمي. اطلب مراجعة قراراتك من مشغّل خبير.</p></article>
+      </div>
+      <div class="callout callout-info">
+        <strong>الموارد</strong>
+        <p>الشركة المصنّعة: Contech — 1215 Peters Rd, Harvey, LA 70058، الولايات المتحدة — contechltd.com — هاتف +1-800-256-8324. راجع دائمًا أحدث إصدار من الدليل وقيم مصنّع الوصلة.</p>
+      </div>
+      <div class="callout callout-warn">
+        <strong>إخلاء مسؤولية</strong>
+        <p>هذا الكورس محتوى تعليمي مستقل مستند إلى دليل المستخدم، وليس بديلًا عن التدريب المعتمد أو تعليمات الشركة المصنّعة. القرارات الميدانية مسؤولية المشغّل والشركة.</p>
+      </div>
+      <div class="finish-badge">
+        <span>🏅</span>
+        <div><strong>أتممت الكورس؟</strong><p>علّم الوحدات الست كمكتملة، وستظهر شارتك هنا.</p></div>
+        <button class="btn btn-primary" id="claimBadge">استلام شارة الإتمام</button>
+      </div>
+      <div id="badgeResult" class="badge-result" hidden></div>
+    </section>
+
+    <footer class="footer">
+      <p>كورس CT3000 — صُمم للتعلم المنهجي. جميع أسماء المنتجات والعلامات تخص أصحابها.</p>
+    </footer>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<script src="js/app.js"></script>
+</body>
+</html>
