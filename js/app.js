@@ -1017,6 +1017,139 @@
     });
   }
 
+  /* ---------- Torque datasheets ---------- */
+  (function initTorque() {
+    const data = window.TORQUE_DATA;
+    const tool = $("#torqueTool");
+    if (!data || !tool) return;
+
+    const typeSel = $("#tqType"), odSel = $("#tqOD"), wtSel = $("#tqWT"), gradeSel = $("#tqGrade");
+    const resultBox = $("#tqResult");
+    const fmt = n => (n == null ? "—" : Number(n).toLocaleString("en-US"));
+    const nm = v => Math.round(v * 1.35582);
+    const rowsFor = type => (type === "VAM" ? data.vam : (data.api[type] || []));
+
+    function fill(sel, values, labelFn) {
+      sel.innerHTML = "";
+      values.forEach(v => {
+        const o = document.createElement("option");
+        o.value = String(v);
+        o.textContent = labelFn ? labelFn(v) : String(v);
+        sel.appendChild(o);
+      });
+    }
+    const uniqWts = (type, od) => {
+      const s = new Set();
+      rowsFor(type).filter(r => r.od === od).forEach(r => s.add(r.wt));
+      return [...s].sort((a, b) => a - b);
+    };
+    function gradeOptions(type, od, wt) {
+      const rows = rowsFor(type).filter(r => r.od === od && r.wt === wt);
+      if (type === "VAM") return (rows[0] ? rows[0].groups.map((g, i) => (g ? i : null)).filter(i => i !== null) : []);
+      return rows.map(r => r.grade);
+    }
+    function findRow(type, od, wt, key) {
+      const rows = rowsFor(type).filter(r => r.od === od && r.wt === wt);
+      if (type === "VAM") {
+        const g = rows[0] && rows[0].groups[key];
+        if (!g) return null;
+        return { min: g[0], opt: g[1], max: g[2], label: "\u200E" + data.vamGroups[key] };
+      }
+      const r = rows.find(x => x.grade === key);
+      return r ? { min: r.min, opt: r.opt, max: r.max, label: r.grade } : null;
+    }
+
+    function render() {
+      const type = typeSel.value;
+      const od = parseFloat(odSel.value);
+      const wt = parseFloat(wtSel.value);
+      if (isNaN(od) || isNaN(wt)) { resultBox.innerHTML = '<p class="tq-empty">لا توجد بيانات لهذا الاختيار.</p>'; return; }
+      const key = type === "VAM" ? parseInt(gradeSel.value, 10) : gradeSel.value;
+      const r = findRow(type, od, wt, key);
+      if (!r) { resultBox.innerHTML = '<p class="tq-empty">لا توجد بيانات لهذا الاختيار.</p>'; return; }
+      const typeLabel = type === "VAM" ? "VAM TOP" : (type === "STC" ? "STC (8RD قصير)" : "LTC (8RD طويل)");
+      const src = type === "VAM" ? "Vallourec / Nippon Steel" : "API RP 5C1";
+      const gradeLabel = type === "VAM" ? "مجموعة الدرجات" : "الدرجة";
+      resultBox.innerHTML =
+        '<div class="tq-stats">' +
+          '<div class="tq-stat min"><span>Minimum</span><strong>' + fmt(r.min) + '</strong><small>ft·lb ≈ ' + fmt(nm(r.min)) + ' N·m</small></div>' +
+          '<div class="tq-stat opt"><span>Optimum</span><strong>' + fmt(r.opt) + '</strong><small>ft·lb ≈ ' + fmt(nm(r.opt)) + ' N·m</small></div>' +
+          '<div class="tq-stat max"><span>Maximum</span><strong>' + fmt(r.max) + '</strong><small>ft·lb ≈ ' + fmt(nm(r.max)) + ' N·m</small></div>' +
+        '</div>' +
+        '<div class="tq-bar"><i style="inset-inline-start:0;width:100%"></i></div>' +
+        '<div class="tq-meta">' +
+          '<span>نوع الوصلة <b>' + typeLabel + '</b></span>' +
+          '<span>القطر <b dir="ltr">' + od + ' in</b></span>' +
+          '<span>الوزن <b>' + wt + ' lb/ft</b></span>' +
+          '<span>' + gradeLabel + ' <b dir="ltr">' + r.label + '</b></span>' +
+          '<span>المصدر <b>' + src + '</b></span>' +
+        '</div>';
+    }
+
+    function cascadeOD() {
+      const type = typeSel.value;
+      const ods = [...new Set(rowsFor(type).map(r => r.od))].sort((a, b) => a - b);
+      fill(odSel, ods, v => String(v));
+      cascadeWT();
+    }
+    function cascadeWT() {
+      const type = typeSel.value;
+      const wts = uniqWts(type, parseFloat(odSel.value));
+      fill(wtSel, wts, v => String(v));
+      cascadeGrade();
+    }
+    function cascadeGrade() {
+      const type = typeSel.value;
+      const opts = gradeOptions(type, parseFloat(odSel.value), parseFloat(wtSel.value));
+      fill(gradeSel, opts, v => (type === "VAM" ? "\u200E" + data.vamGroups[v] : v));
+      render();
+    }
+    typeSel.addEventListener("change", cascadeOD);
+    odSel.addEventListener("change", cascadeWT);
+    wtSel.addEventListener("change", cascadeGrade);
+    gradeSel.addEventListener("change", render);
+    cascadeOD();
+
+    /* ---- Full datasheet tables + live search ---- */
+    function buildSimple(key, rows) {
+      const box = document.querySelector('.datasheet[data-set="' + key + '"]');
+      if (!box) return;
+      const count = box.querySelector(".ds-count");
+      if (count) count.textContent = rows.length + " صفًا";
+      box.querySelector("tbody").innerHTML = rows.map(r =>
+        '<tr><td dir="ltr">' + r.od + '</td><td>' + r.wt + '</td><td dir="ltr">' + r.grade +
+        '</td><td>' + fmt(r.min) + '</td><td><b>' + fmt(r.opt) + '</b></td><td>' + fmt(r.max) + '</td></tr>'
+      ).join("");
+    }
+    function buildVam() {
+      const box = document.querySelector('.datasheet[data-set="VAM"]');
+      if (!box) return;
+      const count = box.querySelector(".ds-count");
+      if (count) count.textContent = data.vam.length + " صفًا";
+      box.querySelector("tbody").innerHTML = data.vam.map(r => {
+        const cells = r.groups.map(g =>
+          g ? '<td><span class="tri"><b>' + fmt(g[1]) + '</b><small>' + fmt(g[0]) + '–' + fmt(g[2]) + '</small></span></td>'
+            : '<td>—</td>'
+        ).join("");
+        return '<tr><td dir="ltr">' + r.od + '</td><td>' + r.wt + '</td><td>' + r.wall + '</td>' + cells + '</tr>';
+      }).join("");
+    }
+    buildSimple("STC", data.api.STC);
+    buildSimple("LTC", data.api.LTC);
+    buildVam();
+
+    $$(".datasheet").forEach(box => {
+      const input = box.querySelector(".ds-search");
+      if (!input) return;
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        box.querySelectorAll("tbody tr").forEach(tr => {
+          tr.style.display = (!q || tr.textContent.toLowerCase().includes(q)) ? "" : "none";
+        });
+      });
+    });
+  })();
+
   /* ---------- Keyboard: Esc closes nav ---------- */
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") closeNav();

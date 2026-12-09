@@ -537,6 +537,63 @@ details.exercise>summary span{margin-inline-start:auto;font-size:.72rem;font-wei
   .err-page{display:none}
 }
 
+/* ---------- Torque datasheets ---------- */
+.torque-tool{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:16px;
+  padding:18px;margin:1.2em 0;
+}
+.tq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tq-field{display:flex;flex-direction:column;gap:6px;font-size:.78rem;font-weight:800;color:var(--muted)}
+.tq-field select{
+  font-family:inherit;font-size:.92rem;font-weight:600;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;
+  padding:9px 10px;width:100%;cursor:pointer;
+}
+.tq-field select:focus-visible{outline:2px solid color-mix(in srgb,var(--teal) 55%,transparent);outline-offset:2px}
+.tq-result{margin-top:16px}
+.tq-empty{color:var(--muted);font-size:.9rem}
+.tq-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tq-stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.tq-stat span{display:block;font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+.tq-stat strong{display:block;font-size:1.5rem;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.2}
+.tq-stat small{color:var(--muted);font-size:.72rem}
+.tq-stat.min{border-color:color-mix(in srgb,var(--amber) 40%,var(--line))}
+.tq-stat.min strong{color:var(--amber)}
+.tq-stat.opt{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+.tq-stat.opt strong{color:var(--teal)}
+.tq-stat.max{border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.tq-stat.max strong{color:var(--red)}
+.tq-bar{position:relative;height:10px;border-radius:99px;margin:14px 0 8px;background:var(--bg-soft);overflow:hidden}
+.tq-bar i{position:absolute;inset-block:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--amber) 60%,transparent),var(--teal),color-mix(in srgb,var(--red) 55%,transparent));opacity:.45}
+.tq-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--muted);margin-top:8px}
+.tq-meta b{color:var(--ink);font-weight:700}
+.tq-note-mini{font-size:.75rem;color:var(--muted);margin:10px 0 0}
+/* datasheet tables */
+.datasheet{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:14px 0;overflow:hidden}
+.datasheet>summary{cursor:pointer;padding:14px 16px;font-weight:800;list-style:none;display:flex;align-items:center;gap:10px}
+.datasheet>summary::-webkit-details-marker{display:none}
+.datasheet>summary::after{content:"＋";color:var(--teal);font-weight:800;margin-inline-start:auto}
+.datasheet[open]>summary::after{content:"－"}
+.ds-count{font-size:.75rem;font-weight:700;color:var(--muted)}
+.ds-search{display:block;width:calc(100% - 32px);margin:0 16px 12px;padding:9px 12px;font-family:inherit;font-size:.9rem;border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);color:var(--ink)}
+.ds-search:focus-visible{outline:2px solid color-mix(in srgb,var(--teal) 55%,transparent);outline-offset:1px}
+.datasheet .table-wrap{margin:0 16px 16px;border-radius:10px}
+.ds-table{font-size:.82rem}
+.ds-table th,.ds-table td{padding:6px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ds-table td:first-child,.ds-table th:first-child{direction:ltr;text-align:start}
+.ds-vam{font-size:.75rem}
+.ds-vam th,.ds-vam td{padding:5px 7px;text-align:center;white-space:normal}
+.ds-vam td:first-child,.ds-vam th:first-child{text-align:start;direction:ltr}
+.ds-vam .tri{display:block;line-height:1.2}
+.ds-vam .tri b{font-size:.8rem;color:var(--ink)}
+.ds-vam .tri small{display:block;font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ds-hint{font-size:.78rem;color:var(--muted);margin:0 16px 12px}
+@media (max-width:900px){.tq-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .tq-grid{grid-template-columns:1fr}
+  .tq-stats{grid-template-columns:1fr}
+}
+
 /* ---------- Print ---------- */
 .print-cover{display:none}
 @media print{
@@ -563,6 +620,21 @@ details.exercise>summary span{margin-inline-start:auto;font-size:.72rem;font-wei
   .q label.correct{background:#e7f6ee!important;border-color:#7dbf98!important}
   .explain{background:#fff!important}
   .quiz-shell{padding:0;border:0}
+  /* torque datasheets: allow long tables to paginate (override table/details avoid rule) */
+  .datasheet{break-inside:auto!important;border:1px solid #bbb;border-radius:0;background:#fff}
+  .datasheet>summary{display:block;padding:6px 0;font-size:1rem;font-weight:800;break-after:avoid}
+  .datasheet>summary::after{display:none}
+  .ds-count{display:none}
+  .datasheet .table-wrap{margin:0;border:0;overflow:visible;background:#fff}
+  .ds-table{font-size:.66rem;width:100%;break-inside:auto!important;color:#111}
+  .ds-table thead{display:table-header-group}
+  .ds-table tr{break-inside:avoid}
+  .ds-table th,.ds-table td{padding:2px 4px;border-color:#bbb;white-space:nowrap}
+  .ds-vam{font-size:.58rem}
+  .ds-vam th,.ds-vam td{padding:1px 3px}
+  .ds-vam .tri{line-height:1.1}
+  .ds-vam .tri b{font-size:.62rem}
+  .ds-vam .tri small{font-size:.5rem}
   .print-cover{
     display:flex;flex-direction:column;justify-content:center;
     min-height:236mm;padding:6mm 2mm;page-break-after:always;

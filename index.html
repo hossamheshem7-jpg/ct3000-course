@@ -61,6 +61,7 @@
       <a href="#m4" class="side-link" data-module="m4"><span class="num">4</span> قراءة الرسوم والحكم</a>
       <a href="#m5" class="side-link" data-module="m5"><span class="num">5</span> التقارير الأربعة</a>
       <a href="#m6" class="side-link" data-module="m6"><span class="num">6</span> الأعطال والمسؤوليات</a>
+      <a href="#torque" class="side-link">جداول عزم المواسير</a>
       <a href="#appendix" class="side-link">الملحق المرجعي</a>
       <a href="#glossary" class="side-link">مسرد المصطلحات</a>
       <a href="#quiz" class="side-link">الاختبار النهائي</a>
@@ -928,6 +929,71 @@
     </section>
 
     <!-- ============ APPENDIX ============ -->
+    <section id="torque" class="module">
+      <header class="module-head">
+        <div class="module-badge">🔩</div>
+        <div>
+          <p class="eyebrow">مرجع ميداني تفاعلي</p>
+          <h2>جداول عزم ربط المواسير (Torque Datasheets)</h2>
+          <p>اختر نوع الوصلة ثم القطر والوزن والدرجة، ليظهر نطاق العزم المرجعي: <strong>Minimum / Optimum / Maximum</strong> بوحدة ft·lb — مباشرة من جداول المصنّعين.</p>
+        </div>
+      </header>
+
+      <div class="callout callout-info">
+        <strong>مصادر الأرقام:</strong>
+        <p>وصلات <strong>8RD (STC / LTC)</strong> من جدول <em>API RP 5C1</em> عبر دليل Diamond Drilling Industries. ووصلة <strong>VAM TOP</strong> من جدول Vallourec / Nippon Steel (Rev. 13). كل الأرقام بوحدة <strong>ft·lb</strong>.</p>
+      </div>
+
+      <div class="torque-tool no-print" id="torqueTool">
+        <div class="tq-grid">
+          <label class="tq-field">
+            <span>نوع الوصلة</span>
+            <select id="tqType">
+              <option value="STC">STC — 8RD قصير (Short Thread)</option>
+              <option value="LTC">LTC — 8RD طويل (Long Thread)</option>
+              <option value="VAM">VAM TOP — بريميوم</option>
+            </select>
+          </label>
+          <label class="tq-field"><span>القطر الخارجي (OD)</span><select id="tqOD"></select></label>
+          <label class="tq-field"><span>الوزن (lb/ft)</span><select id="tqWT"></select></label>
+          <label class="tq-field"><span>الدرجة / مجموعة الدرجات</span><select id="tqGrade"></select></label>
+        </div>
+        <div class="tq-result" id="tqResult" aria-live="polite"></div>
+      </div>
+
+      <div class="callout callout-warn">
+        <strong>تنبيه سلامة:</strong>
+        <p>القيم هنا مرجعية استرشادية. القيمة المعتمدة للصفة الفعلية تُؤخذ من <strong>مصنّع الوصلة أو ممثل الأنابيب</strong>، وتتأثر بالقطر والوزن والدرجة والطلاء ونوع الوصلة. لا تستبدل بها الـ Torque Sheet الرسمي.</p>
+      </div>
+
+      <div class="callout callout-info">
+        <strong>ملاحظة عن Buttress (BTC):</strong>
+        <p>وصلة Buttress تُربط أساسًا <strong>بالموضع (Position / عدد اللفات)</strong> لا بعزم ثابت واحد، ولذلك لا تُدرج هنا كأرقام عامة؛ تُؤخذ قيمها وموضعها من مصنّع الوصلة مباشرة.</p>
+      </div>
+
+      <h3>الجداول الكاملة</h3>
+      <p class="muted no-print">اكتب في مربع البحث لتصفية أي جدول فورًا بالقطر أو الوزن أو الدرجة.</p>
+
+      <details class="datasheet" data-set="STC">
+        <summary>API 8RD — Short Thread (STC) <span class="ds-count"></span></summary>
+        <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 7 أو N-80)" aria-label="بحث في جدول STC">
+        <div class="table-wrap"><table class="ds-table"><thead><tr><th>OD (in)</th><th>الوزن (lb/ft)</th><th>الدرجة</th><th>Min</th><th>Opt</th><th>Max</th></tr></thead><tbody></tbody></table></div>
+      </details>
+
+      <details class="datasheet" data-set="LTC">
+        <summary>API 8RD — Long Thread (LTC) <span class="ds-count"></span></summary>
+        <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 9.625 أو P-110)" aria-label="بحث في جدول LTC">
+        <div class="table-wrap"><table class="ds-table"><thead><tr><th>OD (in)</th><th>الوزن (lb/ft)</th><th>الدرجة</th><th>Min</th><th>Opt</th><th>Max</th></tr></thead><tbody></tbody></table></div>
+      </details>
+
+      <details class="datasheet" data-set="VAM">
+        <summary>VAM TOP — بريميوم <span class="ds-count"></span></summary>
+        <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 7 أو 29)" aria-label="بحث في جدول VAM TOP">
+        <p class="ds-hint">القيمة الكبيرة = <b>Optimum</b>، والصغيرة = نطاق Min–Max.</p>
+        <div class="table-wrap"><table class="ds-table ds-vam"><thead><tr><th dir="ltr">OD (in)</th><th>الوزن</th><th>الجدار</th><th dir="ltr">55 ksi</th><th dir="ltr">65 ksi</th><th dir="ltr">75-80-85</th><th dir="ltr">90-95-100</th><th dir="ltr">105-110-115</th><th dir="ltr">120-125-130</th><th dir="ltr">135-140</th><th dir="ltr">145-150-155</th></tr></thead><tbody></tbody></table></div>
+      </details>
+    </section>
+
     <section id="appendix" class="module appendix">
       <header class="module-head">
         <div class="module-badge">📎</div>
@@ -1073,6 +1139,7 @@
 </div>
 
 <div class="scrim" id="scrim"></div>
+<script src="js/torque-data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
