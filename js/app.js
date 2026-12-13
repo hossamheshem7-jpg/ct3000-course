@@ -1027,7 +1027,26 @@
     const resultBox = $("#tqResult");
     const fmt = n => (n == null ? "—" : Number(n).toLocaleString("en-US"));
     const nm = v => Math.round(v * 1.35582);
-    const rowsFor = type => (type === "VAM" ? data.vam : (data.api[type] || []));
+    const rowsFor = type => {
+      if (type === "VAM") return data.vam;
+      if (type === "BLUE") return data.blue;
+      if (type === "WEDGE") return data.wedge;
+      return data.api[type] || [];
+    };
+    const TYPE_LABEL = {
+      STC: "STC (8RD قصير)",
+      LTC: "LTC (8RD طويل)",
+      VAM: "VAM TOP",
+      BLUE: "TenarisHydril Blue®",
+      WEDGE: "Wedge 563™"
+    };
+    const TYPE_SRC = {
+      STC: "API RP 5C1",
+      LTC: "API RP 5C1",
+      VAM: "Vallourec / Nippon Steel",
+      BLUE: "Tenaris",
+      WEDGE: "Tenaris"
+    };
 
     function fill(sel, values, labelFn) {
       sel.innerHTML = "";
@@ -1056,7 +1075,7 @@
         return { min: g[0], opt: g[1], max: g[2], label: "\u200E" + data.vamGroups[key] };
       }
       const r = rows.find(x => x.grade === key);
-      return r ? { min: r.min, opt: r.opt, max: r.max, label: r.grade } : null;
+      return r ? { min: r.min, opt: r.opt, max: r.max, label: "\u200E" + r.grade } : null;
     }
 
     function render() {
@@ -1067,8 +1086,8 @@
       const key = type === "VAM" ? parseInt(gradeSel.value, 10) : gradeSel.value;
       const r = findRow(type, od, wt, key);
       if (!r) { resultBox.innerHTML = '<p class="tq-empty">لا توجد بيانات لهذا الاختيار.</p>'; return; }
-      const typeLabel = type === "VAM" ? "VAM TOP" : (type === "STC" ? "STC (8RD قصير)" : "LTC (8RD طويل)");
-      const src = type === "VAM" ? "Vallourec / Nippon Steel" : "API RP 5C1";
+      const typeLabel = TYPE_LABEL[type] || type;
+      const src = TYPE_SRC[type] || "—";
       const gradeLabel = type === "VAM" ? "مجموعة الدرجات" : "الدرجة";
       resultBox.innerHTML =
         '<div class="tq-stats">' +
@@ -1101,7 +1120,7 @@
     function cascadeGrade() {
       const type = typeSel.value;
       const opts = gradeOptions(type, parseFloat(odSel.value), parseFloat(wtSel.value));
-      fill(gradeSel, opts, v => (type === "VAM" ? "\u200E" + data.vamGroups[v] : v));
+      fill(gradeSel, opts, v => (type === "VAM" ? "\u200E" + data.vamGroups[v] : "\u200E" + v));
       render();
     }
     typeSel.addEventListener("change", cascadeOD);
@@ -1134,9 +1153,22 @@
         return '<tr><td dir="ltr">' + r.od + '</td><td>' + r.wt + '</td><td>' + r.wall + '</td>' + cells + '</tr>';
       }).join("");
     }
+    function buildPremium(key, rows) {
+      const box = document.querySelector('.datasheet[data-set="' + key + '"]');
+      if (!box) return;
+      const count = box.querySelector(".ds-count");
+      if (count) count.textContent = rows.length + " صفًا";
+      box.querySelector("tbody").innerHTML = rows.map(r =>
+        '<tr><td dir="ltr">' + r.od + '</td><td>' + r.wt + '</td><td dir="ltr">' + r.wall +
+        '</td><td dir="ltr">' + r.grade + '</td><td>' + fmt(r.min) + '</td><td><b>' + fmt(r.opt) +
+        '</b></td><td>' + fmt(r.max) + '</td></tr>'
+      ).join("");
+    }
     buildSimple("STC", data.api.STC);
     buildSimple("LTC", data.api.LTC);
     buildVam();
+    buildPremium("BLUE", data.blue);
+    buildPremium("WEDGE", data.wedge);
 
     $$(".datasheet").forEach(box => {
       const input = box.querySelector(".ds-search");

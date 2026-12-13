@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>كورس Contech CT3000 — من الصفر إلى الاحتراف</title>
-<meta name="description" content="كورس عربي متكامل لنظام Contech CT3000 Torque Turn: الأساسيات، العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال — من الصفر إلى الاحتراف.">
+<title>كورس Contech CT3000</title>
+<meta name="description" content="كورس عربي متكامل لنظام Contech CT3000 Torque Turn: الأساسيات، العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ECT%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
 <section class="print-cover" aria-hidden="true">
   <p class="pc-kicker">دورة تدريبية ميدانية</p>
   <h1>Contech CT3000<br>Torque Turn</h1>
-  <p class="pc-sub">من الصفر إلى الاحتراف — العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال بشرح عربي مبسّط.</p>
+  <p class="pc-sub">العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال بشرح عربي مبسّط.</p>
   <ul>
     <li>الوحدة 1 — الأساسيات والمصطلحات</li>
     <li>الوحدة 2 — العتاد والتركيب</li>
@@ -80,7 +80,7 @@
       <div class="hero-media" aria-hidden="true"></div>
       <div class="hero-inner">
         <p class="eyebrow">دورة تدريبية ميدانية</p>
-        <h1>نظام <span>Contech CT3000</span><br>من الصفر إلى الاحتراف</h1>
+        <h1>نظام <span>Contech CT3000</span></h1>
         <p class="lead">تعلّم مراقبة عزم ولفات ربط أنابيب التغليف والأنابيب (Casing &amp; Tubing): العتاد، البرمجيات، قراءة الرسوم، التقارير، واستكشاف الأعطال — بشرح عربي مبسّط ورسوم توضيحية.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#m1">ابدأ الدرس الأول</a>
@@ -941,7 +941,7 @@
 
       <div class="callout callout-info">
         <strong>مصادر الأرقام:</strong>
-        <p>وصلات <strong>8RD (STC / LTC)</strong> من جدول <em>API RP 5C1</em> عبر دليل Diamond Drilling Industries. ووصلة <strong>VAM TOP</strong> من جدول Vallourec / Nippon Steel (Rev. 13). كل الأرقام بوحدة <strong>ft·lb</strong>.</p>
+        <p>وصلات <strong>8RD (STC / LTC)</strong> من جدول <em>API RP 5C1</em> عبر دليل Diamond Drilling Industries. ووصلة <strong>VAM TOP</strong> من جدول Vallourec / Nippon Steel (Rev. 13). ووصلتا <strong>TenarisHydril Blue®</strong> و<strong>Wedge 563™</strong> من كتيّبات Tenaris الرسمية (Torque Tables)، مع التحقق من قيم Blue مقابل نشرات MAT_PIN. كل الأرقام بوحدة <strong>ft·lb</strong>.</p>
       </div>
 
       <div class="torque-tool no-print" id="torqueTool">
@@ -952,6 +952,8 @@
               <option value="STC">STC — 8RD قصير (Short Thread)</option>
               <option value="LTC">LTC — 8RD طويل (Long Thread)</option>
               <option value="VAM">VAM TOP — بريميوم</option>
+              <option value="BLUE">TenarisHydril Blue® — بريميوم</option>
+              <option value="WEDGE">Wedge 563™ — بريميوم</option>
             </select>
           </label>
           <label class="tq-field"><span>القطر الخارجي (OD)</span><select id="tqOD"></select></label>
@@ -991,6 +993,18 @@
         <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 7 أو 29)" aria-label="بحث في جدول VAM TOP">
         <p class="ds-hint">القيمة الكبيرة = <b>Optimum</b>، والصغيرة = نطاق Min–Max.</p>
         <div class="table-wrap"><table class="ds-table ds-vam"><thead><tr><th dir="ltr">OD (in)</th><th>الوزن</th><th>الجدار</th><th dir="ltr">55 ksi</th><th dir="ltr">65 ksi</th><th dir="ltr">75-80-85</th><th dir="ltr">90-95-100</th><th dir="ltr">105-110-115</th><th dir="ltr">120-125-130</th><th dir="ltr">135-140</th><th dir="ltr">145-150-155</th></tr></thead><tbody></tbody></table></div>
+      </details>
+
+      <details class="datasheet" data-set="BLUE">
+        <summary>TenarisHydril Blue® — بريميوم <span class="ds-count"></span></summary>
+        <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 2.875 أو 9.625)" aria-label="بحث في جدول TenarisHydril Blue">
+        <div class="table-wrap"><table class="ds-table"><thead><tr><th>OD (in)</th><th>الوزن (lb/ft)</th><th>الجدار (in)</th><th>الدرجة</th><th>Min</th><th>Opt</th><th>Max</th></tr></thead><tbody></tbody></table></div>
+      </details>
+
+      <details class="datasheet" data-set="WEDGE">
+        <summary>Wedge 563™ — بريميوم <span class="ds-count"></span></summary>
+        <input class="ds-search no-print" type="search" placeholder="بحث… (مثال: 7 أو 9.625)" aria-label="بحث في جدول Wedge 563">
+        <div class="table-wrap"><table class="ds-table"><thead><tr><th>OD (in)</th><th>الوزن (lb/ft)</th><th>الجدار (in)</th><th>الدرجة</th><th>Min</th><th>Opt</th><th>Max</th></tr></thead><tbody></tbody></table></div>
       </details>
     </section>
 
