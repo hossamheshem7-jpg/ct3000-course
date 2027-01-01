@@ -894,11 +894,29 @@
   const quizBar = $("#quizBar");
   const quizStatus = $("#quizStatus");
   const BEST_KEY = "ct3000:bestScore";
+  let quizView = [];
+
+  function shuffleQuiz(a) {
+    const arr = a.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function buildQuizView() {
+    quizView = shuffleQuiz(quiz).map(item => {
+      const opts = shuffleQuiz(item.options.map((text, idx) => ({ text, correct: idx === item.answer })));
+      return { ...item, options: opts.map(o => o.text), answer: opts.findIndex(o => o.correct) };
+    });
+  }
 
   function renderQuiz() {
     if (!form) return;
+    buildQuizView();
     form.innerHTML = "";
-    quiz.forEach((item, i) => {
+    quizView.forEach((item, i) => {
       const block = document.createElement("div");
       block.className = "q";
       const h = document.createElement("h4");
@@ -927,13 +945,14 @@
 
   function answeredCount() {
     if (!form) return 0;
-    return quiz.reduce((acc, _, i) => acc + (form.querySelector(`input[name="q${i}"]:checked`) ? 1 : 0), 0);
+    return quizView.reduce((acc, _, i) => acc + (form.querySelector(`input[name="q${i}"]:checked`) ? 1 : 0), 0);
   }
 
   function updateQuizStatus() {
+    if (!form || !quizView.length) return;
     const done = answeredCount();
-    if (quizStatus) quizStatus.textContent = done + " / " + quiz.length;
-    if (quizBar) quizBar.style.width = (done / quiz.length) * 100 + "%";
+    if (quizStatus) quizStatus.textContent = done + " / " + quizView.length;
+    if (quizBar) quizBar.style.width = (done / quizView.length) * 100 + "%";
   }
 
   form && form.addEventListener("change", updateQuizStatus);
@@ -941,7 +960,7 @@
   submitBtn && submitBtn.addEventListener("click", () => {
     if (!form) return;
     let score = 0;
-    quiz.forEach((item, i) => {
+    quizView.forEach((item, i) => {
       const chosen = form.querySelector(`input[name="q${i}"]:checked`);
       const labels = $$(`input[name="q${i}"]`).map(inp => inp.closest("label"));
       labels.forEach(l => l.classList.remove("correct", "wrong"));
@@ -965,7 +984,7 @@
     if (resultBox) {
       resultBox.hidden = false;
       const passed = score >= 8;
-      resultBox.innerHTML = `<strong>${score} / ${quiz.length}</strong><p>${passed ? "ممتاز — أنت جاهز للمرحلة التالية من التدريب العملي." : "راجع الوحدات التي أخطأت فيها ثم أعد المحاولة. 8 إجابات صحيحة هي حد النجاح."}</p>`;
+      resultBox.innerHTML = `<strong>${score} / ${quizView.length}</strong><p>${passed ? "ممتاز — أنت جاهز للمرحلة التالية من التدريب العملي." : "راجع الوحدات التي أخطأت فيها ثم أعد المحاولة. 8 إجابات صحيحة هي حد النجاح."}</p>`;
     }
     const best = store.get(BEST_KEY, 0);
     if (score > best) store.set(BEST_KEY, score);
